@@ -92,7 +92,7 @@ fn test_map_reduce_maps_in_order_then_reduces_bounded_documents() {
 	outputs := call(mut ctx, fixture.chain, {
 		'input_documents': documents_value([
 			schema.new_document('first')
-			schema.new_document('second'),
+			schema.new_document('second')
 		])
 		'question':        json2.Any('why?')
 	}) or { panic(err) }

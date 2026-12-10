@@ -38,7 +38,7 @@ fn test_stuff_documents_joins_and_passes_through_prompt_inputs() {
 	inputs := {
 		'input_documents': documents_value([
 			schema.new_document('first')
-			schema.new_document('second'),
+			schema.new_document('second')
 		])
 		'question':        json2.Any('what?')
 	}

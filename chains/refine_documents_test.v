@@ -71,7 +71,7 @@ fn test_refine_documents_formats_metadata_and_updates_answer_in_order() {
 	outputs := call(mut ctx, fixture.chain, {
 		'input_documents': documents_value([
 			refine_test_document('first', 'one.txt')
-			refine_test_document('second', 'two.txt'),
+			refine_test_document('second', 'two.txt')
 		])
 		'question':        json2.Any('why?')
 	}) or { panic(err) }
@@ -122,7 +122,7 @@ fn test_refine_documents_enforces_count_limit_before_model_calls() {
 	call(mut ctx, fixture.chain, {
 		'input_documents': documents_value([
 			schema.new_document('one')
-			schema.new_document('two'),
+			schema.new_document('two')
 		])
 		'question':        json2.Any('why?')
 	}) or {

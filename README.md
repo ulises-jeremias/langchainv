@@ -17,7 +17,7 @@ interfaces with bounded, testable adapters.
 [![CI](https://github.com/ulises-jeremias/langchainv/actions/workflows/ci.yml/badge.svg)](https://github.com/ulises-jeremias/langchainv/actions/workflows/ci.yml)
 [![Documentation](https://github.com/ulises-jeremias/langchainv/actions/workflows/pages.yml/badge.svg)](https://github.com/ulises-jeremias/langchainv/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![V](https://img.shields.io/badge/V-0.5.2%2B-5d87bf?logo=v&logoColor=white)
+![V](https://img.shields.io/badge/V-0.5.3%2B-5d87bf?logo=v&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/core%20dependencies-none-success)
 
 </div>
