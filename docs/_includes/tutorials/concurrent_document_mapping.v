@@ -30,7 +30,7 @@ fn main() {
 	outputs := chains.call(mut ctx, chain, {
 		'input_documents': chains.documents_value([
 			schema.new_document('First note.')
-			schema.new_document('Second note.'),
+			schema.new_document('Second note.')
 		])
 	}) or { panic(err) }
 	println((outputs['answer'] or { panic('missing answer') }).str())

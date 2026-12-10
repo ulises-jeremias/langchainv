@@ -197,7 +197,7 @@ fn test_tool_calling_agent_replays_parallel_calls_as_one_assistant_message() {
 								name:      'echo'
 								arguments: 'second'
 							}
-						},
+						}
 					]
 				}]
 			}
@@ -205,7 +205,7 @@ fn test_tool_calling_agent_replays_parallel_calls_as_one_assistant_message() {
 				choices: [llms.Choice{
 					content: 'done'
 				}]
-			},
+			}
 		]
 	}
 	agent := new_tool_calling_agent(FixtureModel{
@@ -282,7 +282,7 @@ fn test_tool_calling_agent_normalizes_legacy_single_argument_function_input() {
 				choices: [llms.Choice{
 					content: 'done'
 				}]
-			},
+			}
 		]
 	}
 	agent := new_tool_calling_agent(FixtureModel{

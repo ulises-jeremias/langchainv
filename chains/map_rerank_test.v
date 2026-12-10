@@ -59,7 +59,7 @@ fn test_map_rerank_selects_highest_score_and_returns_sorted_steps() {
 		'input_documents': documents_value([
 			schema.new_document('low')
 			schema.new_document('best')
-			schema.new_document('tie'),
+			schema.new_document('tie')
 		])
 		'question':        json2.Any('which?')
 	}) or { panic(err) }

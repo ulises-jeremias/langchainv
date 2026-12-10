@@ -242,36 +242,45 @@ fn clone_metadata(metadata map[string]json2.Any) map[string]json2.Any {
 fn merge_splits(splits []string, separator string, chunk_size int, chunk_overlap int, length_fn fn (string) int) []string {
 	mut documents := []string{}
 	mut current := []string{}
+	mut current_lengths := []int{}
+	mut head := 0
 	mut total := 0
 	separator_length := length_fn(separator)
 	for split in splits {
 		split_length := length_fn(split)
+		active_len := current.len - head
 		mut total_with_split := total + split_length
-		if current.len > 0 {
+		if active_len > 0 {
 			total_with_split += separator_length
 		}
-		if total_with_split > chunk_size && current.len > 0 {
-			document := current.join(separator).trim_space()
+		if total_with_split > chunk_size && active_len > 0 {
+			document := current[head..].join(separator).trim_space()
 			if document != '' {
 				documents << document
 			}
-			for current.len > 0
+			for current.len - head > 0
 				&& (total > chunk_overlap || (total + split_length + separator_length > chunk_size
 					&& total > 0)) {
-				total -= length_fn(current[0])
-				if current.len > 1 {
+				total -= current_lengths[head]
+				if current.len - head > 1 {
 					total -= separator_length
 				}
-				current = current[1..]
+				head++
+			}
+			if head >= 64 && head * 2 >= current.len {
+				current = current[head..].clone()
+				current_lengths = current_lengths[head..].clone()
+				head = 0
 			}
 		}
 		current << split
+		current_lengths << split_length
 		total += split_length
-		if current.len > 1 {
+		if current.len - head > 1 {
 			total += separator_length
 		}
 	}
-	final_document := current.join(separator).trim_space()
+	final_document := current[head..].join(separator).trim_space()
 	if final_document != '' {
 		documents << final_document
 	}

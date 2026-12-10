@@ -6,6 +6,16 @@ uses conventional commit prefixes in its history.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-10
+
+### Changed
+
+- Upgraded toolchain target and CI/Pages workflows to V `0.5.3` (`60dc762`),
+  adopted `vlib`'s `sync.with_task_group` for structured concurrent document
+  batch mapping in `chains`, and replaced per-pop slice allocations in
+  `textsplitter`'s `merge_splits` with an O(1) sliding-window cursor and cached
+  split lengths.
+
 ### Added
 
 - OpenSearch filter operators: term, terms, range, and exists clauses plus

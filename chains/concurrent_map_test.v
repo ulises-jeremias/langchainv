@@ -141,7 +141,7 @@ fn test_map_reduce_uses_bounded_concurrency_and_preserves_input_order() {
 		'input_documents': documents_value([
 			schema.new_document('first')
 			schema.new_document('second')
-			schema.new_document('third'),
+			schema.new_document('third')
 		])
 	}) or { panic(err) }
 
@@ -173,7 +173,7 @@ fn test_map_rerank_maps_concurrently_and_keeps_ties_stable() {
 			schema.new_document('low')
 			schema.new_document('best')
 			schema.new_document('tie-first')
-			schema.new_document('tie-second'),
+			schema.new_document('tie-second')
 		])
 	}) or { panic(err) }
 
@@ -207,7 +207,7 @@ fn test_map_documents_reports_the_first_input_error_after_parallel_work() {
 	call(mut ctx, chain, {
 		'input_documents': documents_value([
 			schema.new_document('first')
-			schema.new_document('second'),
+			schema.new_document('second')
 		])
 	}) or {
 		assert err.msg().contains('first document failure')
@@ -236,7 +236,7 @@ fn test_map_reduce_does_not_start_another_batch_after_output_limit_error() {
 		'input_documents': documents_value([
 			schema.new_document('a')
 			schema.new_document('b')
-			schema.new_document('c'),
+			schema.new_document('c')
 		])
 	}) or {
 		assert err.msg().contains('byte limit')
@@ -263,7 +263,7 @@ fn test_map_rerank_does_not_start_another_batch_after_invalid_score() {
 		'input_documents': documents_value([
 			schema.new_document('first')
 			schema.new_document('second')
-			schema.new_document('third'),
+			schema.new_document('third')
 		])
 	}) or {
 		assert err.msg().contains('integer')
@@ -292,7 +292,7 @@ fn test_parallel_mapping_observes_parent_context_deadline() {
 	call(mut ctx, chain, {
 		'input_documents': documents_value([
 			schema.new_document('first')
-			schema.new_document('second'),
+			schema.new_document('second')
 		])
 	}) or {
 		assert err.msg().contains('deadline exceeded')

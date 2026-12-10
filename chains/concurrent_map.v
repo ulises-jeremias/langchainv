@@ -3,6 +3,7 @@ module chains
 
 import context
 import json2
+import sync
 import ulises_jeremias.langchainv.schema
 
 const max_document_map_concurrency = 5
@@ -11,8 +12,7 @@ struct DocumentMapResult {
 	outputs map[string]json2.Any
 }
 
-struct IndexedDocumentMapResult {
-	index         int
+struct DocumentMapOutcome {
 	outputs       map[string]json2.Any
 	error_message string
 }
@@ -27,22 +27,6 @@ fn run_document_map(mut ctx context.Context, chain LLMChain, inputs map[string]j
 	map_inputs.delete(input_key)
 	map_inputs[document_variable] = json2.Any(document.page_content)
 	return chain.call(mut ctx, map_inputs)
-}
-
-fn run_document_map_task(mut ctx context.Context, chain LLMChain, inputs map[string]json2.Any,
-	input_key string, document_variable string, document schema.Document, index int,
-	results chan IndexedDocumentMapResult) {
-	outputs := run_document_map(mut ctx, chain, inputs, input_key, document_variable, document) or {
-		results <- IndexedDocumentMapResult{
-			index:         index
-			error_message: err.msg()
-		}
-		return
-	}
-	results <- IndexedDocumentMapResult{
-		index:   index
-		outputs: outputs
-	}
 }
 
 fn map_document_batch(mut ctx context.Context, chain LLMChain, inputs map[string]json2.Any,
@@ -68,36 +52,35 @@ fn map_document_batch(mut ctx context.Context, chain LLMChain, inputs map[string
 	} else {
 		max_concurrency
 	}
-	result_channel := chan IndexedDocumentMapResult{cap: batch_count}
-	mut workers := []thread{cap: batch_count}
-	for offset in 0 .. batch_count {
-		index := first_index + offset
-		document := documents[index]
-		worker_context := ctx
-		workers << spawn fn [worker_context, chain, inputs, input_key, document_variable, document, index, result_channel] () {
-			mut active_context := worker_context
-			run_document_map_task(mut active_context, chain, inputs, input_key,
-				document_variable, document, index, result_channel)
-		}()
-	}
-	mut results := []DocumentMapResult{len: batch_count}
-	mut error_messages := []string{len: batch_count}
-	for _ in 0 .. batch_count {
-		worker_result := <-result_channel
-		offset := worker_result.index - first_index
-		results[offset] = DocumentMapResult{
-			outputs: worker_result.outputs
+	worker_context := ctx
+	outcomes := sync.with_task_group[DocumentMapOutcome](fn [worker_context, chain, inputs, input_key, document_variable, documents, first_index, batch_count] (mut group sync.TaskGroup[DocumentMapOutcome]) ! {
+		for offset in 0 .. batch_count {
+			document := documents[first_index + offset]
+			group.spawn(fn [worker_context, chain, inputs, input_key, document_variable, document] () !DocumentMapOutcome {
+				mut active_context := worker_context
+				outputs := run_document_map(mut active_context, chain, inputs, input_key,
+					document_variable, document) or {
+					return DocumentMapOutcome{
+						error_message: err.msg()
+					}
+				}
+				return DocumentMapOutcome{
+					outputs: outputs
+				}
+			})!
 		}
-		error_messages[offset] = worker_result.error_message
-	}
-	workers.wait()
+	})!
 	ctx_error = ctx.err()
 	if ctx_error !is none {
 		return ctx_error
 	}
-	for offset, error_message in error_messages {
-		if error_message != '' {
-			return error('document ${first_index + offset} mapping failed: ${error_message}')
+	mut results := []DocumentMapResult{cap: outcomes.len}
+	for offset, outcome in outcomes {
+		if outcome.error_message != '' {
+			return error('document ${first_index + offset} mapping failed: ${outcome.error_message}')
+		}
+		results << DocumentMapResult{
+			outputs: outcome.outputs
 		}
 	}
 	return results
