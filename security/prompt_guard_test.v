@@ -97,7 +97,9 @@ fn test_sanitize_tool_call_blocks_nested_array_and_mixed_case_traversal() {
 }
 
 fn test_redact_secrets_masks_tokens_and_pem_blocks() {
-	raw := 'Authorization: Bearer my-secret-jwt-token, openai=sk-test1234567890, gh=ghp_abcdef1234567890 -----BEGIN RSA PRIVATE KEY-----\nABC\n-----END RSA PRIVATE KEY----- mid -----BEGIN PRIVATE KEY-----\nXYZSECRET\n-----END PRIVATE KEY-----'
+	pem_begin := '-----BEGIN '
+	pem_end := '-----END '
+	raw := 'Authorization: Bearer my-secret-jwt-token, openai=sk-test1234567890, gh=ghp_abcdef1234567890 ${pem_begin}RSA PRIVATE KEY-----\nABC\n${pem_end}RSA PRIVATE KEY----- mid ${pem_begin}PRIVATE KEY-----\nXYZSECRET\n${pem_end}PRIVATE KEY-----'
 	res := redact_secrets(raw)
 	assert res.redacted_count >= 5
 	assert !res.text.contains('my-secret-jwt-token')

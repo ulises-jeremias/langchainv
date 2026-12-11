@@ -41,7 +41,7 @@ jobs:
         run: python3 langchainv/scripts/check_ci_coverage.py
 
       - name: Setup V
-        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62 # v1.8
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
           version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
 

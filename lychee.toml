@@ -1,0 +1,18 @@
+# Link checking for public documentation.
+# Jekyll Liquid expressions and pretty-permalink site routes under docs/ are
+# validated post-build by .github/workflows/pages.yml via scripts/check_site_links.py.
+# IBM Docs returns HTTP 403 to automated link-checker user-agents (live 200).
+exclude = [
+  '^file://.*/%7B%7B.*%7D%7D$',
+  '^file://[^?#]*/(?:github/workspace|langchainv)/(?:api|components|production|providers|reference|tutorials(?:/(?:first-chat|model-callbacks))?)$',
+  '^file://[^?#]*/(?:github/workspace|langchainv)/docs/(?:anthropic-thinking|azure-ai-search-retrieval|concurrent-document-mapping|conversation-memory|conversational-agent-memory|dolt-vector-search|first-chat|mariadb-vector-search|model-callbacks|offline-model-tests|opensearch-vector-search|pgvector-vector-search|prompt-templates|redis-vector-search|retrieval-qa|returning-vectors|sql-database|tool-calling-agent|zep-chat-history)$',
+  '^https://www\.ibm\.com/docs/en/watsonx/saas\?topic=hub-stream-text-tutorial$',
+]
+
+timeout = 30
+max_retries = 5
+retry_wait_time = 10
+
+[hosts."github.com"]
+concurrency = 1
+request_interval = "1s"
