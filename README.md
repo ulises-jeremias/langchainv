@@ -14,8 +14,8 @@ retrievers, tools, memory, and vector search behind small, provider-neutral
 interfaces with bounded, testable adapters.
 
 [Documentation](https://vlang-science.github.io/langchainv/) |
-[Get started](https://vlang-science.github.io/langchainv/getting-started/) |
-[Tutorials](https://vlang-science.github.io/langchainv/tutorials/) |
+[Get started](docs/getting-started.md) |
+[Tutorials](docs/tutorials.md) |
 [Providers](docs/providers.md) |
 [Parity matrix](docs/LANGCHAINGO_PARITY.md) |
 [Examples](examples/) |
@@ -73,9 +73,9 @@ fn main() {
 ```
 
 Ready for a live model call? Follow the
-[first chat tutorial](https://vlang-science.github.io/langchainv/tutorials/first-chat/)
+[first chat tutorial](docs/tutorials/first-chat.md)
 (OpenAI key required), or browse the
-[tutorials](https://vlang-science.github.io/langchainv/tutorials/) for
+[tutorials](docs/tutorials.md) for
 retrieval QA, tool-calling agents, memory, and provider recipes.
 
 ## What you get
