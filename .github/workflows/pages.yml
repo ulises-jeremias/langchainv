@@ -56,7 +56,8 @@ jobs:
       - name: Generate searchable API reference
         run: |
           cd langchainv
-          mkdir -p docs/api
+          mkdir -p docs/api/assets
+          cp -r assets/. docs/api/assets/
           v doc -f html -m -readme -no-timestamp -o docs/api .
       - name: Build site
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
