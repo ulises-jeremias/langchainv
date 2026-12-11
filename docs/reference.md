@@ -1,15 +1,9 @@
----
-layout: default
-title: API and compatibility reference
-permalink: /reference/
----
-
 # API and compatibility reference
 
 LangChainV's API is documented at the package boundary in each README and V source comments.
-Browse the [component map](../components/) for package guides.
+Browse the [component map](components.md) for package guides.
 
-Browse the [generated API reference](../api/) for public symbols, module
+Browse the [generated API reference](https://vlang-science.github.io/langchainv/api/) for public symbols, module
 navigation, and symbol search. Pages builds regenerate it from the same pinned
 V compiler used by CI. This page tracks compatibility and project status; the
 generated reference describes the current source API.

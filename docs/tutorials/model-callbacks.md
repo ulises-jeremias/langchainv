@@ -1,9 +1,3 @@
----
-layout: default
-title: Observe model calls with callbacks
-permalink: /tutorials/model-callbacks/
----
-
 # Observe model calls with callbacks
 
 Wrap an `llms.Model` or `llms.CompletionModel` in the corresponding middleware

@@ -1,9 +1,3 @@
----
-layout: default
-title: Query a SQL database safely
-permalink: /tutorials/sql-database/
----
-
 # Query a SQL database safely
 
 This offline example creates an in-memory SQLite database, exposes its schema,
@@ -35,5 +29,5 @@ so use a least-privilege account when connecting to a persistent database.
 
 Read the [SQL database package guide](https://github.com/vlang-science/langchainv/blob/main/tools/sqldatabase/README.md)
 for driver setup, ownership, result limits, and cancellation boundaries. See
-the [production guide](../../production/) for tool authorization and deployment
+the [production guide](../production.md) for tool authorization and deployment
 considerations.

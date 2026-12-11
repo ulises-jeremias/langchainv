@@ -1,9 +1,3 @@
----
-layout: default
-title: Build prompts from templates
-permalink: /tutorials/prompt-templates/
----
-
 # Build prompts from templates
 
 String templates make required model inputs explicit. `input_variables()` validates and lists
@@ -50,4 +44,4 @@ Use `ChatPromptTemplate` when a provider call needs role-tagged messages. Each `
 ## Next
 
 - [Call a model](https://github.com/vlang-science/langchainv/blob/main/llms/openai/README.md) using an explicit provider adapter and keep keys out of source control.
-- Continue through the [tutorial learning path](../).
+- Continue through the [tutorial learning path](../tutorials.md).

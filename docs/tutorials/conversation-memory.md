@@ -1,9 +1,3 @@
----
-layout: default
-title: Keep conversation history
-permalink: /tutorials/conversation-memory/
----
-
 # Keep conversation history
 
 A conversation chain loads prior turns before each model call and saves the
@@ -51,5 +45,5 @@ for constructor options and limits.
 
 ## Next
 
-- Use [retrieval QA](../retrieval-qa/) to ground answers in documents.
-- Use [tool calling](../tool-calling-agent/) to dispatch bounded application tools.
+- Use [retrieval QA](retrieval-qa.md) to ground answers in documents.
+- Use [tool calling](tool-calling-agent.md) to dispatch bounded application tools.

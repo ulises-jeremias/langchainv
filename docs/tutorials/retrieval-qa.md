@@ -1,9 +1,3 @@
----
-layout: default
-title: Build a retrieval QA flow
-permalink: /tutorials/retrieval-qa/
----
-
 # Build a retrieval QA flow
 
 Retrieval-augmented question answering (RAG) has two distinct steps: retrieve
@@ -52,5 +46,5 @@ small local backend, not a substitute for persistent or distributed storage.
 
 ## Next
 
-- Test provider-neutral model code with the [offline mock model tutorial](../offline-model-tests/).
-- Compare backend limits in the [parity reference]({{ '/reference/' | relative_url }}).
+- Test provider-neutral model code with the [offline mock model tutorial](offline-model-tests.md).
+- Compare backend limits in the [parity reference](../reference.md).

@@ -1,9 +1,3 @@
----
-layout: default
-title: Build a tool-calling agent
-permalink: /tutorials/tool-calling-agent/
----
-
 # Build a tool-calling agent
 
 A function-calling model proposes a named tool and JSON arguments. The executor
@@ -55,6 +49,6 @@ for ReAct agents, input/output keys, callbacks, cancellation, and current gaps.
 
 ## Next
 
-- Use the [offline mock model tutorial](../offline-model-tests/) for application tests.
+- Use the [offline mock model tutorial](offline-model-tests.md) for application tests.
 - Review the [security guidance](https://github.com/vlang-science/langchainv/blob/main/SECURITY.md)
   before connecting tools that can change external state.

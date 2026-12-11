@@ -1,9 +1,3 @@
----
-layout: default
-title: MariaDB vector search
-permalink: /tutorials/mariadb-vector-search/
----
-
 # MariaDB vector search
 
 The MariaDB adapter uses an application-owned SQL engine and embedder. It does

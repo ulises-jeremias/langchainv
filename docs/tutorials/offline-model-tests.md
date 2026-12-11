@@ -1,9 +1,3 @@
----
-layout: default
-title: Test model integrations offline
-permalink: /tutorials/offline-model-tests/
----
-
 # Test model integrations offline
 
 Use `llmtest.MockModel` to exercise code that accepts the provider-neutral
@@ -49,5 +43,5 @@ and [OpenAI adapter guide](https://github.com/vlang-science/langchainv/blob/main
 
 ## Next
 
-- Build prompt inputs with the [prompt template tutorial](../prompt-templates/).
+- Build prompt inputs with the [prompt template tutorial](prompt-templates.md).
 - Review the provider-neutral [model contract](https://github.com/vlang-science/langchainv/blob/main/llms/llms.v).

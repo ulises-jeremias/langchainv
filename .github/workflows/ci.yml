@@ -169,7 +169,7 @@ jobs:
         if: matrix.group == 'standalone examples'
         run: |
           cd "$HOME/.vmodules"
-          for example in langchainv/examples/*/main.v langchainv/docs/_includes/tutorials/*.v; do
+          for example in langchainv/examples/*/main.v langchainv/docs/tutorials/code/*.v; do
             echo "::group::Compile and run $example"
             output="/tmp/langchainv-example-$(basename "$(dirname "$example")")"
             v -no-parallel -cc gcc -o "$output" "$example"

@@ -1,9 +1,3 @@
----
-layout: default
-title: Concurrent document mapping
-permalink: /tutorials/concurrent-document-mapping/
----
-
 # Concurrent document mapping
 
 Map-reduce and map-rerank evaluate each document independently. Both chains can
@@ -13,9 +7,47 @@ models keep sequential behavior until you opt in.
 This offline example uses a stateless completion model. It demonstrates
 map/reduce ordering without API keys, a provider, or network calls.
 
-{% highlight v %}
-{% include tutorials/concurrent_document_mapping.v %}
-{% endhighlight %}
+See full source in [`code/concurrent_document_mapping.v`](code/concurrent_document_mapping.v):
+
+```v
+module main
+
+import context
+import langchainv.chains
+import langchainv.llms
+import langchainv.prompts
+import langchainv.schema
+
+struct EchoCompletionModel {}
+
+fn (_ EchoCompletionModel) complete(mut _ctx context.Context, prompt string, _options llms.CallOptions) !string {
+	return prompt
+}
+
+fn main() {
+	model := EchoCompletionModel{}
+	map_chain := chains.new_llm_chain(model, prompts.StringTemplate{
+		template: 'Map: {context}'
+	}, 'mapped') or { panic(err) }
+	reduce_llm_chain := chains.new_llm_chain(model, prompts.StringTemplate{
+		template: '{context}'
+	}, 'answer') or { panic(err) }
+	reduce_chain := chains.new_stuff_documents_chain(reduce_llm_chain,
+		chains.StuffDocumentsOptions{}) or { panic(err) }
+	chain := chains.new_map_reduce_documents_chain(map_chain, reduce_chain,
+		chains.MapReduceDocumentsOptions{
+			max_concurrency: 3
+		}) or { panic(err) }
+	mut ctx := context.background()
+	outputs := chains.call(mut ctx, chain, {
+		'input_documents': chains.documents_value([
+			schema.new_document('First note.')
+			schema.new_document('Second note.')
+		])
+	}) or { panic(err) }
+	println((outputs['answer'] or { panic('missing answer') }).str())
+}
+```
 
 The output keeps the source order:
 
