@@ -30,9 +30,9 @@ remain available.
 Remote adapters also support `include_vectors`, subject to their package
 limits. A service must return its vector field; for Azure AI Search, mark the
 configured vector field as `retrievable` in the index. Read the relevant
-[adapter guide](https://github.com/ulises-jeremias/langchainv/tree/main/vectorstores)
+[adapter guide](https://github.com/vlang-science/langchainv/tree/main/vectorstores)
 for dimension, payload-size, and response-shape requirements before enabling
 the option on a remote backend.
 
 The common options and in-memory store are documented in the
-[vector store guide](https://github.com/ulises-jeremias/langchainv/blob/main/vectorstores/README.md).
+[vector store guide](https://github.com/vlang-science/langchainv/blob/main/vectorstores/README.md).

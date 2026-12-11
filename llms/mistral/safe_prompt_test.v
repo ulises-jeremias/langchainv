@@ -2,9 +2,9 @@ module mistral
 
 import context
 import net.http
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 @[heap]
 struct SafePromptFakeState {

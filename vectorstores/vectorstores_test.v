@@ -2,7 +2,7 @@ module vectorstores
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 struct FixtureEmbedder {}
 

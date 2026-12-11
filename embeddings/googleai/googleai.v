@@ -4,8 +4,8 @@ module googleai
 import context
 import json2
 import math
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_base_url = 'https://generativelanguage.googleapis.com/v1beta'
 const default_model = 'gemini-embedding-2'

@@ -2,7 +2,7 @@ module documentloaders
 
 import context
 import os
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn create_directory_pdf_fixture(path string, contents string) ! {
 	stream := 'BT /F1 12 Tf 72 720 Td (${contents}) Tj ET\n'

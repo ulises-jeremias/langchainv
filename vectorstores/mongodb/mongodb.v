@@ -5,9 +5,9 @@ import context
 import json2
 import math
 import rand
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.schema
+import langchainv.vectorstores
 
 const default_max_scan_documents = 10000
 const max_scan_documents_limit = 100000

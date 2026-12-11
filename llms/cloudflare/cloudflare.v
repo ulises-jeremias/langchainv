@@ -3,13 +3,13 @@ module cloudflare
 
 import context
 import json2
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.embeddings.openai as openai_embeddings
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.openai
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.embeddings
+import langchainv.embeddings.openai as openai_embeddings
+import langchainv.httputil
+import langchainv.llms
+import langchainv.llms.openai
+import langchainv.schema
 
 const default_base_url = 'https://api.cloudflare.com/client/v4/accounts'
 const default_embedding_model = '@cf/baai/bge-base-en-v1.5'

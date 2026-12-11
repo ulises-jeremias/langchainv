@@ -59,9 +59,9 @@ module main
 
 import context
 import json2
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.ollama
+import langchainv.httputil
+import langchainv.llms
+import langchainv.llms.ollama
 
 fn main() {
 	http_client := httputil.HTTPClient(httputil.new_default_client())
@@ -85,8 +85,8 @@ bound. When configured, it takes precedence over per-call JSON mode. Otherwise,
 ```v
 module main
 
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms.ollama
+import langchainv.httputil
+import langchainv.llms.ollama
 
 fn main() {
 	client := ollama.new_client(httputil.HTTPClient(httputil.new_default_client()),

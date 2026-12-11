@@ -2,7 +2,7 @@ module googleai
 
 import context
 import net.http
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 struct FakeHTTPClient {
 	state &FakeHTTPState

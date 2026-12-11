@@ -18,11 +18,11 @@ provider's stream callbacks.
 ```v
 import context
 import os
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.middleware
-import ulises_jeremias.langchainv.llms.openai
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.llms
+import langchainv.llms.middleware
+import langchainv.llms.openai
+import langchainv.schema
 
 fn main() {
 	client := openai.new_default_client(os.getenv('OPENAI_API_KEY')) or { panic(err) }
@@ -48,10 +48,10 @@ propagate unchanged.
 ```v
 import context
 import os
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.middleware
-import ulises_jeremias.langchainv.llms.openai
+import langchainv.callbacks
+import langchainv.llms
+import langchainv.llms.middleware
+import langchainv.llms.openai
 
 fn completion_example() {
 	client := openai.new_default_client(os.getenv('OPENAI_API_KEY')) or { panic(err) }
@@ -66,12 +66,12 @@ fn completion_example() {
 ## Keep application tests offline
 
 Application logic can accept `llms.Model` and use the deterministic mock from
-[`testing/llmtest`](https://github.com/ulises-jeremias/langchainv/tree/main/testing/llmtest)
+[`testing/llmtest`](https://github.com/vlang-science/langchainv/tree/main/testing/llmtest)
 to test without credentials. Provider request encoding and parsing should be
 tested separately with the adapter's injected fake HTTP transport. Examples in
 this repository must remain offline; CI removes the live-example opt-in before
 running them.
 
-See the [`llms` package guide](https://github.com/ulises-jeremias/langchainv/blob/main/llms/README.md)
-and the [`callbacks` contract](https://github.com/ulises-jeremias/langchainv/blob/main/callbacks/README.md)
+See the [`llms` package guide](https://github.com/vlang-science/langchainv/blob/main/llms/README.md)
+and the [`callbacks` contract](https://github.com/vlang-science/langchainv/blob/main/callbacks/README.md)
 for lifecycle semantics and handler behavior.

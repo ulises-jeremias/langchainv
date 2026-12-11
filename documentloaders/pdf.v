@@ -5,8 +5,8 @@ import context
 import json2
 import os
 import time
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.schema
+import langchainv.textsplitter
 
 const default_pdf_max_input_bytes = i64(16 * 1024 * 1024)
 const default_pdf_max_output_bytes = i64(16 * 1024 * 1024)

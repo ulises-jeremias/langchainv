@@ -1,21 +1,28 @@
 <div align="center">
-
-# LangChainV
+  <p>
+    <img
+      width="188"
+      height="188"
+      src="assets/langchainv-logo.svg"
+      alt="LangChainV logo"
+    >
+  </p>
+  <h1>LangChainV</h1>
 
 **Build composable LLM applications in [V](https://vlang.io).** Chains, agents,
 retrievers, tools, memory, and vector search behind small, provider-neutral
 interfaces with bounded, testable adapters.
 
-[Documentation](https://ulises-jeremias.github.io/langchainv/) |
-[Get started](https://ulises-jeremias.github.io/langchainv/getting-started/) |
-[Tutorials](https://ulises-jeremias.github.io/langchainv/tutorials/) |
+[Documentation](https://vlang-science.github.io/langchainv/) |
+[Get started](https://vlang-science.github.io/langchainv/getting-started/) |
+[Tutorials](https://vlang-science.github.io/langchainv/tutorials/) |
 [Providers](docs/providers.md) |
 [Parity matrix](docs/LANGCHAINGO_PARITY.md) |
 [Examples](examples/) |
 [Contributing](CONTRIBUTING.md)
 
-[![CI](https://github.com/ulises-jeremias/langchainv/actions/workflows/ci.yml/badge.svg)](https://github.com/ulises-jeremias/langchainv/actions/workflows/ci.yml)
-[![Documentation](https://github.com/ulises-jeremias/langchainv/actions/workflows/pages.yml/badge.svg)](https://github.com/ulises-jeremias/langchainv/actions/workflows/pages.yml)
+[![CI](https://github.com/vlang-science/langchainv/actions/workflows/ci.yml/badge.svg)](https://github.com/vlang-science/langchainv/actions/workflows/ci.yml)
+[![Documentation](https://github.com/vlang-science/langchainv/actions/workflows/pages.yml/badge.svg)](https://github.com/vlang-science/langchainv/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![V](https://img.shields.io/badge/V-0.5.3%2B-5d87bf?logo=v&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/core%20dependencies-none-success)
@@ -35,13 +42,13 @@ within the scope documented there.
 Install the module:
 
 ```sh
-v install ulises-jeremias.langchainv
+v install https://github.com/vlang-science/langchainv
 ```
 
 Run an offline example. No API key and no network are needed:
 
 ```sh
-git clone https://github.com/ulises-jeremias/langchainv.git
+git clone https://github.com/vlang-science/langchainv.git
 cd langchainv
 v run examples/text_splitter/main.v
 ```
@@ -51,7 +58,7 @@ Split text in your own program:
 ```v
 module main
 
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn main() {
 	text := 'First paragraph.\n\nSecond paragraph with more detail.'
@@ -66,21 +73,22 @@ fn main() {
 ```
 
 Ready for a live model call? Follow the
-[first chat tutorial](https://ulises-jeremias.github.io/langchainv/tutorials/first-chat/)
+[first chat tutorial](https://vlang-science.github.io/langchainv/tutorials/first-chat/)
 (OpenAI key required), or browse the
-[tutorials](https://ulises-jeremias.github.io/langchainv/tutorials/) for
+[tutorials](https://vlang-science.github.io/langchainv/tutorials/) for
 retrieval QA, tool-calling agents, memory, and provider recipes.
 
 ## What you get
 
 | Capability | Packages | Highlights |
 |---|---|---|
-| Model contracts | `llms`, `schema` | Chat/completion/reasoning contracts, multimodal messages, tool calls, usage accounting, lifecycle callbacks and middleware for any model |
+| Model contracts | `llms`, `llms/llamav`, `schema` | Chat/completion/reasoning contracts, SSE/NDJSON streaming backpressure, capability-gated `llama.v`/GGUF adapter, callbacks, and middleware |
 | Chains | `chains` | LLM and conversation chains, stuff / map-reduce / map-rerank / refine QA, conversational retrieval, summarization, SQL, constitutional revision, sequential composition |
-| Agents | `agents`, `callbacks` | ReAct/MRKL, conversational ReAct, provider-neutral tool-calling and OpenAI-functions presets, bounded executor with memory, callbacks, and intermediate steps |
-| Prompts & parsing | `prompts`, `outputparser`, `jsonschema` | Validated string/chat templates, few-shot selectors, typed structured output parsers, recursive JSON-Schema subset |
+| Agents | `agents`, `callbacks` | ReAct/MRKL, conversational ReAct, strict schema-validated tool calling, durable checkpointed `StatefulExecutor` with SQLite/in-memory resume |
+| Prompts & structured | `prompts`, `outputparser`, `jsonschema`, `structured` | Validated string/chat templates, few-shot selectors, JSON-Schema-validated structured output with retry/repair loop |
 | Memory | `memory` | Conversation buffer, window and token buffers, SQLite/PostgreSQL chat history, Zep history |
-| Retrieval | `vectorstores`, `documentloaders`, `textsplitter` | 13 vector-store adapters, bounded PDF/HTML/CSV/text/directory loaders, recursive, token, and Markdown splitters |
+| Retrieval | `retrievers`, `vectorstores`, `documentloaders`, `textsplitter` | Hybrid BM25 + dense RRF retrieval with metadata filters and provenance, 13 vector-store adapters, bounded loaders, splitters |
+| Interop, telemetry & safety | `mcp`, `a2a`, `telemetry`, `evals`, `security` | `vlib/mcp` client/server bridge, signed A2A task envelopes, secret-redacted OTLP/JSON telemetry, deterministic evals, prompt-guard & tool sanitizer |
 | Tools | `tools` | Calculator, web search (DuckDuckGo, SerpApi, Exa, Perplexity, Wikipedia), page scraping, SQL database, Zapier MCP |
 | Testing | `testing/llmtest`, `httputil` | Concurrency-safe mock model, opt-in live contract checks, injectable bounded HTTP transports used by every provider test |
 
@@ -118,8 +126,8 @@ Milvus · MongoDB · OpenSearch · pgvector · Pinecone · Qdrant · Redis Stack
 
 | Guide | What it covers |
 |---|---|
-| [Documentation site](https://ulises-jeremias.github.io/langchainv/) | Quick start, tutorials, component map, production guide |
-| [API reference](https://ulises-jeremias.github.io/langchainv/api/) | Searchable generated reference for every module |
+| [Documentation site](https://vlang-science.github.io/langchainv/) | Quick start, tutorials, component map, production guide |
+| [API reference](https://vlang-science.github.io/langchainv/api/) | Searchable generated reference for every module |
 | [Get started](docs/getting-started.md) | Install, first example, first program |
 | [Tutorials](docs/tutorials.md) | End-to-end recipes from first chat to vector search |
 | [Component map](docs/components.md) | How to choose a package |

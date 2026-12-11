@@ -77,10 +77,10 @@ accepted scope.
 
 | Area | Open issues |
 |---|---|
-| Agents and framework | [Agents](https://github.com/ulises-jeremias/langchainv/issues/107), [output parsers](https://github.com/ulises-jeremias/langchainv/issues/108), [prompt templates](https://github.com/ulises-jeremias/langchainv/issues/109), [text splitting](https://github.com/ulises-jeremias/langchainv/issues/110), [Cybertron embeddings](https://github.com/ulises-jeremias/langchainv/issues/111), [Cloud SQL and AlloyDB memory](https://github.com/ulises-jeremias/langchainv/issues/112), [Jina batching](https://github.com/ulises-jeremias/langchainv/issues/113), [Bedrock embeddings](https://github.com/ulises-jeremias/langchainv/issues/114), [Anthropic tools](https://github.com/ulises-jeremias/langchainv/issues/115), [Bedrock credentials and options](https://github.com/ulises-jeremias/langchainv/issues/116) |
-| LLM providers | [Cohere](https://github.com/ulises-jeremias/langchainv/issues/118), [ERNIE](https://github.com/ulises-jeremias/langchainv/issues/119), [Vertex AI](https://github.com/ulises-jeremias/langchainv/issues/120), [Hugging Face](https://github.com/ulises-jeremias/langchainv/issues/121), [llamafile](https://github.com/ulises-jeremias/langchainv/issues/122), [Maritaca](https://github.com/ulises-jeremias/langchainv/issues/123), [Mistral](https://github.com/ulises-jeremias/langchainv/issues/124), [OpenAI](https://github.com/ulises-jeremias/langchainv/issues/126), [watsonx](https://github.com/ulises-jeremias/langchainv/issues/127), [Ollama legacy options](https://github.com/ulises-jeremias/langchainv/issues/145) |
-| Vector stores | [AlloyDB and Cloud SQL](https://github.com/ulises-jeremias/langchainv/issues/128), [Bedrock Knowledge Bases](https://github.com/ulises-jeremias/langchainv/issues/129), [MongoDB Atlas](https://github.com/ulises-jeremias/langchainv/issues/130), [Dolt](https://github.com/ulises-jeremias/langchainv/issues/131), [MariaDB](https://github.com/ulises-jeremias/langchainv/issues/132), [Azure AI Search](https://github.com/ulises-jeremias/langchainv/issues/133), [Chroma](https://github.com/ulises-jeremias/langchainv/issues/134), [Qdrant](https://github.com/ulises-jeremias/langchainv/issues/135), [Pinecone](https://github.com/ulises-jeremias/langchainv/issues/136), [Milvus](https://github.com/ulises-jeremias/langchainv/issues/137), [OpenSearch](https://github.com/ulises-jeremias/langchainv/issues/138), [pgvector](https://github.com/ulises-jeremias/langchainv/issues/139), [Redis](https://github.com/ulises-jeremias/langchainv/issues/140), [Weaviate](https://github.com/ulises-jeremias/langchainv/issues/141) |
-| Document loaders | [Encrypted PDFs](https://github.com/ulises-jeremias/langchainv/issues/161) |
+| Agents and framework | [Agents](https://github.com/vlang-science/langchainv/issues/107), [output parsers](https://github.com/vlang-science/langchainv/issues/108), [prompt templates](https://github.com/vlang-science/langchainv/issues/109), [text splitting](https://github.com/vlang-science/langchainv/issues/110), [Cybertron embeddings](https://github.com/vlang-science/langchainv/issues/111), [Cloud SQL and AlloyDB memory](https://github.com/vlang-science/langchainv/issues/112), [Jina batching](https://github.com/vlang-science/langchainv/issues/113), [Bedrock embeddings](https://github.com/vlang-science/langchainv/issues/114), [Anthropic tools](https://github.com/vlang-science/langchainv/issues/115), [Bedrock credentials and options](https://github.com/vlang-science/langchainv/issues/116) |
+| LLM providers | [Cohere](https://github.com/vlang-science/langchainv/issues/118), [ERNIE](https://github.com/vlang-science/langchainv/issues/119), [Vertex AI](https://github.com/vlang-science/langchainv/issues/120), [Hugging Face](https://github.com/vlang-science/langchainv/issues/121), [llamafile](https://github.com/vlang-science/langchainv/issues/122), [Maritaca](https://github.com/vlang-science/langchainv/issues/123), [Mistral](https://github.com/vlang-science/langchainv/issues/124), [OpenAI](https://github.com/vlang-science/langchainv/issues/126), [watsonx](https://github.com/vlang-science/langchainv/issues/127), [Ollama legacy options](https://github.com/vlang-science/langchainv/issues/145) |
+| Vector stores | [AlloyDB and Cloud SQL](https://github.com/vlang-science/langchainv/issues/128), [Bedrock Knowledge Bases](https://github.com/vlang-science/langchainv/issues/129), [MongoDB Atlas](https://github.com/vlang-science/langchainv/issues/130), [Dolt](https://github.com/vlang-science/langchainv/issues/131), [MariaDB](https://github.com/vlang-science/langchainv/issues/132), [Azure AI Search](https://github.com/vlang-science/langchainv/issues/133), [Chroma](https://github.com/vlang-science/langchainv/issues/134), [Qdrant](https://github.com/vlang-science/langchainv/issues/135), [Pinecone](https://github.com/vlang-science/langchainv/issues/136), [Milvus](https://github.com/vlang-science/langchainv/issues/137), [OpenSearch](https://github.com/vlang-science/langchainv/issues/138), [pgvector](https://github.com/vlang-science/langchainv/issues/139), [Redis](https://github.com/vlang-science/langchainv/issues/140), [Weaviate](https://github.com/vlang-science/langchainv/issues/141) |
+| Document loaders | [Encrypted PDFs](https://github.com/vlang-science/langchainv/issues/161) |
 
 ## LLM providers
 
@@ -98,7 +98,7 @@ accepted scope.
 | local | partial: executable-backed completion/chat client using `LOCAL_LLM_BIN` / `LOCAL_LLM_ARGS` or explicit options, literal argument passing without a shell, bounded prompt/arguments/output, common generation flags, callbacks, and context cancellation that kills the process group; tests use only small local system utilities, not model binaries |
 | Maritaca | partial: current OpenAI-compatible Chat Completions using the shared message/tool/JSON/options and streaming implementation, configurable endpoint/model, bounded transport, and fake-transport tests; Responses API and provider-specific options remain outstanding |
 | Mistral | partial: OpenAI-compatible Chat Completions using the shared request/response implementation, with translation for Mistral's `max_tokens` and `random_seed` fields in regular and streamed requests, regional base URL/model configuration, and fake-transport tests; native Mistral options and provider-specific behavior beyond those field mappings remain outstanding |
-| Ollama | partial: streaming and non-streaming `/api/chat` with bounded NDJSON, text/reasoning callbacks, text and bounded inline images, tool definitions/results, JSON mode and JSON-Schema-valued `format`, common generation options, typed and validated current API runner/chat options through `CallOptions.provider_options`, thinking replay, usage accounting, lifecycle callbacks, `/api/embed` client, and injectable offline-tested transports; bounded model management (list, show, pull without streaming progress, and delete through local management endpoints) is implemented; legacy runner fields are version-gated and sent only after an exact `/api/version` match for verified versions 0.1.34+ (`num_gqa` before 0.1.39, `numa` before 0.4.0, `tfs_z` and `penalize_newline` before 0.5.12, and Mirostat/runner switches before 0.7.0); a live check against a matching historical server remains outstanding in [#145](https://github.com/ulises-jeremias/langchainv/issues/145); opt-in model pulling with caller-context timeout is implemented; `llms.CompletionModel` uses prompt-oriented `/api/generate` with bounded NDJSON, text/reasoning callbacks, validated generation options, usage and stop mapping, JSON mode, and offline transport tests |
+| Ollama | partial: streaming and non-streaming `/api/chat` with bounded NDJSON, text/reasoning callbacks, text and bounded inline images, tool definitions/results, JSON mode and JSON-Schema-valued `format`, common generation options, typed and validated current API runner/chat options through `CallOptions.provider_options`, thinking replay, usage accounting, lifecycle callbacks, `/api/embed` client, and injectable offline-tested transports; bounded model management (list, show, pull without streaming progress, and delete through local management endpoints) is implemented; legacy runner fields are version-gated and sent only after an exact `/api/version` match for verified versions 0.1.34+ (`num_gqa` before 0.1.39, `numa` before 0.4.0, `tfs_z` and `penalize_newline` before 0.5.12, and Mirostat/runner switches before 0.7.0); a live check against a matching historical server remains outstanding in [#145](https://github.com/vlang-science/langchainv/issues/145); opt-in model pulling with caller-context timeout is implemented; `llms.CompletionModel` uses prompt-oriented `/api/generate` with bounded NDJSON, text/reasoning callbacks, validated generation options, usage and stop mapping, JSON mode, and offline transport tests |
 | OpenAI | partial: Chat Completions streaming and non-streaming, completion adapter, text and image messages, function tools, JSON object mode and typed JSON Schema response formats, usage, reasoning fields, and lifecycle callbacks; streaming requires a streaming-capable transport; typed provider options (user, parallel_tool_calls, service_tier, logprobs, top_logprobs) are validated and sent, while richer reasoning replay and the Responses API remain outstanding |
 | IBM watsonx | partial: bounded streaming and non-streaming text generation over the current versioned REST endpoints, SSE text chunks and stop/usage mapping, IAM bearer-token auth, explicit tokens or API-key exchange and cached renewal, API-key/project environment fallbacks, project/model selection, supported sampling and stop options, bounded injectable transport, and offline tests; multimodal/chat history, reasoning streams, and multiple candidates remain outstanding |
 
@@ -111,7 +111,8 @@ configurable model/base URL/output dimension, response-index restoration,
 vector validation, and injected transport. Jina — partial: bounded
 JSON float requests, configurable model/base URL, task, dimensions, and
 late-chunking options, response-order restoration, and injected HTTP
-transport; asynchronous batches remain outstanding. VoyageAI — partial: bounded JSON float requests, configurable
+transport; asynchronous batches remain outstanding. VoyageAI — partial: bounded JSON float
+requests, configurable
 model/base URL, query/document input modes, output dimensions, truncation
 control, and injected HTTP transport. Ollama — partial: batched
 `/api/embed`, configurable model/base URL, input and response limits, vector
@@ -134,7 +135,9 @@ wrapping training layers or downloading weights during ordinary checks.
 ## Vector stores
 
 Dedicated AlloyDB and Cloud SQL adapters, Bedrock Knowledge Bases, and MongoDB
-vector search is implemented in `vectorstores/mongodb` over an injected collection interface with a bounded in-process cosine scan (not Atlas $vectorSearch). The generic pgvector adapter can
+vector search is implemented in `vectorstores/mongodb` over an injected collection interface
+with a bounded in-process cosine scan (not Atlas $vectorSearch). The generic pgvector adapter
+can
 connect to Cloud SQL for PostgreSQL or AlloyDB when the application supplies a
 compatible PostgreSQL engine and matching `vector` schema; it does not provide
 Cloud-specific connection/authentication, embedding, indexing, or query APIs.
@@ -143,14 +146,16 @@ injected MySQL-compatible engine, scalar JSON metadata equality, collection
 namespaces, squared-Euclidean score mapping, and opt-in vector return. Its
 non-destructive table initializer and separately invoked approximate JSON
 vector-index creation do not migrate existing schemas; Dolt's vector index is
-version-dependent and may trade recall for speed. MariaDB is partial: bounded parameterized inserts through
+version-dependent and may trade recall for speed. MariaDB is partial: bounded parameterized
+inserts through
 `VEC_FromText`, cosine search through `VEC_DISTANCE_COSINE`, parameterized ID
 deletion, namespace and scalar JSON equality filters, injected embeddings/SQL
 engine, optional validated vector return through `VEC_ToText`, and bounded
 payloads against MariaDB 11.7.1+ vector tables; explicit non-destructive table
 initialization and a separately invoked, idempotent cosine vector-index build
 are supported. Schema migration, index replacement, non-scalar or advanced
-filters, and alternate distance strategies remain outstanding. Azure AI Search is partial: bounded document upload,
+filters, and alternate distance strategies remain outstanding. Azure AI Search is partial:
+bounded document upload,
 vector search and key deletion against an existing index, with injected
 embeddings/HTTP transport, API-key authentication, namespace filtering and
 indexing-result validation. It requires configured key/content/vector/metadata/
@@ -179,19 +184,22 @@ Pinecone — partial: HTTPS upsert/query/delete against
 provisioned index hosts, API-key auth, namespaces, metadata filters with equality,
 comparison, membership, existence, and bounded $and/$or operator objects,
 injected embeddings/transport, and bounded requests; index management,
-sparse/hybrid vectors, and integrated text inference remain outstanding; `SearchOptions.include_vectors` returns validated values
+sparse/hybrid vectors, and integrated text inference remain outstanding;
+`SearchOptions.include_vectors` returns validated values
 when requested.
 Milvus — partial: REST v2 insert/search/delete against an existing collection,
 bearer-token auth, scalar metadata equality filters, namespaces, COSINE/IP/L2
 metric selection, injected embeddings/transport, and bounded requests; schema
 management, collection administration, advanced filters remain outstanding; minimum-score
-filtering applies to every metric, as a maximum-distance threshold for L2; `SearchOptions.include_vectors` returns
+filtering applies to every metric, as a maximum-distance threshold for L2;
+`SearchOptions.include_vectors` returns
 validated vectors when requested.
 OpenSearch — partial: bulk index/search/delete against an existing k-NN index,
 API-key or basic authentication, metadata filters with term, terms, range,
 exists, and bounded logical operator objects, namespaces, cosine scores,
 injected embeddings/transport, and bounded requests; index
-replacement/migration and alternate metrics remain outstanding; `SearchOptions.include_vectors` returns validated vectors when
+replacement/migration and alternate metrics remain outstanding; `SearchOptions.include_vectors`
+returns validated vectors when
 requested. Explicit initialization creates a cosine k-NN mapping but does not
 manage, replace, or migrate existing indexes.
 pgvector — partial: parameterized insert/search/delete against an existing
@@ -212,12 +220,23 @@ syntax remain outstanding;
 Weaviate — partial: batch object upsert and delete against a provisioned class,
 GraphQL near-vector and metadata searches, namespaces, scalar equality filters,
 certainty thresholds, injected embeddings/transport, and bounded requests;
-class/schema management remains outstanding; filters support equality, comparison, ContainsAny membership, IsNull existence, and bounded $and/$or operator objects;
+class/schema management remains outstanding; filters support equality, comparison, ContainsAny
+membership, IsNull existence, and bounded $and/$or operator objects;
 `SearchOptions.include_vectors` returns validated vectors when requested.
 
 ## Document loaders and tools
 
-- PDF loading extracts one document per page with page metadata and bounded splitting through Poppler `pdftotext`; input/output/page-count limits, timeout, cancellation, and recursive-directory integration are covered. Encrypted PDFs requiring passwords remain unsupported by `PDFLoader` because the CLI exposes passwords in process arguments. The package README documents a manual qpdf pipeline that reads the password through stdin and streams decrypted PDF bytes to Poppler, without creating an intermediate decrypted file; it does not provide loader metadata and requires qpdf in addition to Poppler. CI installs `poppler-utils`; consumers need `pdftotext` on `PATH` or may configure its executable path. AssemblyAI provides bounded HTTPS URL submission and status polling with injectable HTTP and offline tests. HTML uses V's standard-library parser; full browser-style parsing and network fetching are outside its scope.
+- PDF loading extracts one document per page with page metadata and bounded splitting through
+  Poppler `pdftotext`; input/output/page-count limits, timeout, cancellation, and
+  recursive-directory integration are covered. Encrypted PDFs requiring passwords remain
+  unsupported by `PDFLoader` because the CLI exposes passwords in process arguments. The
+  package README documents a manual qpdf pipeline that reads the password through stdin and
+  streams decrypted PDF bytes to Poppler, without creating an intermediate decrypted file; it
+  does not provide loader metadata and requires qpdf in addition to Poppler. CI installs
+  `poppler-utils`; consumers need `pdftotext` on `PATH` or may configure its executable path.
+  AssemblyAI provides bounded HTTPS URL submission and status polling with injectable HTTP and
+  offline tests. HTML uses V's standard-library parser; full browser-style parsing and network
+  fetching are outside its scope.
 - SQLDatabase exposes SQLite by default and PostgreSQL/MySQL through V's
   compile-time database drivers; test environments verify the SQLite backend
   with in-memory fixtures. Zapier's retired NLA API is replaced by the current

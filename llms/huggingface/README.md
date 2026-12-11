@@ -8,9 +8,9 @@ the request.
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.llms.huggingface
+import langchainv.llms
+import langchainv.schema
+import langchainv.llms.huggingface
 
 mut ctx := context.background()
 client := huggingface.new_default_client('your-hf-token', 'Qwen/Qwen3-4B-Instruct-2507:fireworks-ai')!
@@ -28,4 +28,5 @@ provider-specific selection options are not implemented. Chat streaming works
 when the injected HTTP transport implements the streaming contract. Tests use
 a fake transport and do not call Hugging Face.
 
-Set `Options.callbacks` to receive one generate-content start event before each request and then either an end event with the response or an error event.
+Set `Options.callbacks` to receive one generate-content start event before each request and
+then either an end event with the response or an error event.

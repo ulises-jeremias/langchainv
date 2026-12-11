@@ -1,9 +1,9 @@
 // Package agents provides a conversational text-based ReAct agent preset.
 module agents
 
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.tools
+import langchainv.llms
+import langchainv.prompts
+import langchainv.tools
 
 const default_conversational_react_history_key = 'history'
 

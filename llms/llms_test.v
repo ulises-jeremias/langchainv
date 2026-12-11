@@ -1,6 +1,6 @@
 module llms
 
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 fn test_validate_messages() {
 	validate_messages([schema.text_message(.human, 'hello')]) or { panic(err) }

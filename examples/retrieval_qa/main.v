@@ -2,11 +2,11 @@ module main
 
 import context
 import json2
-import ulises_jeremias.langchainv.chains
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.chains
+import langchainv.llms
+import langchainv.prompts
+import langchainv.schema
+import langchainv.vectorstores
 
 struct DemoEmbedder {}
 

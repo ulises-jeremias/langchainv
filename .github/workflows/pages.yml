@@ -1,4 +1,4 @@
-name: Documentation
+name: Documentation Validation
 
 on:
   push:
@@ -35,17 +35,20 @@ concurrency:
   group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# NOTE: Production publishing of https://vlang-science.github.io/langchainv/ is
+# managed by vlang-science/vlang-science.github.io. This workflow validates
+# Jekyll build, generated V API docs, provider catalog, and internal links
+# without deploying over the organization portal.
 jobs:
-  build:
+  validate-docs:
+    name: Validate documentation and links
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: langchainv
           persist-credentials: false
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
       - name: Setup pinned V compiler
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62 # v1.8
         with:
@@ -53,10 +56,11 @@ jobs:
       - name: Generate searchable API reference
         run: |
           cd langchainv
-          mkdir -p docs/api
+          mkdir -p docs/api/assets
+          cp -r assets/. docs/api/assets/
           v doc -f html -m -readme -no-timestamp -o docs/api .
       - name: Build site
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
         with:
           source: ./langchainv/docs
           destination: ./_site
@@ -68,23 +72,3 @@ jobs:
           test -s _site/api/search_index.js
       - name: Check generated site links
         run: python3 langchainv/scripts/check_site_links.py _site --baseurl /langchainv
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./_site
-
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5

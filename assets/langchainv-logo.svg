@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="lcv-title lcv-desc">
+  <title id="lcv-title">LangChainV — Pure-V Composable AI Engineering Framework</title>
+  <desc id="lcv-desc">Official V emblem framed inside a diamond agent-orchestration DAG with interlocking chain links in azure, indigo, and mint on a transparent background.</desc>
+  <defs>
+    <linearGradient id="lcv-v-left" x1="15%" y1="5%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#6998D4"/>
+      <stop offset="100%" stop-color="#4A79B8"/>
+    </linearGradient>
+    <linearGradient id="lcv-v-right" x1="85%" y1="5%" x2="25%" y2="95%">
+      <stop offset="0%" stop-color="#516E94"/>
+      <stop offset="100%" stop-color="#3B5373"/>
+    </linearGradient>
+    <linearGradient id="lcv-azure" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="lcv-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="lcv-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="lcv-dag-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="lcv-dag-bottom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="lcv-chain-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="lcv-chain-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <!-- Knockout on V where both foreground chain links weave across -->
+    <mask id="lcv-v-knockout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="white"/>
+      <g fill="none" stroke="black" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="124" y="252" width="164" height="84" rx="42" transform="rotate(-15 206 294)"/>
+        <rect x="224" y="252" width="164" height="84" rx="42" transform="rotate(15 306 294)"/>
+      </g>
+    </mask>
+
+    <!-- Knockout on back DAG mesh behind V -->
+    <mask id="lcv-back-knockout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="white"/>
+      <g transform="translate(121, 122) scale(0.54)" fill="black" stroke="black" stroke-width="20" stroke-linejoin="round">
+        <path d="M 318.422 453.543 L 463.705 49.541 C 466.168 42.689 462.285 37.693 455.037 38.392 L 340.786 49.398 C 333.539 50.097 325.71 56.246 323.316 63.121 L 188.843 449.216 C 186.447 456.091 190.414 461.673 197.695 461.673 L 308.901 461.673 C 312.541 461.673 316.497 458.893 317.729 455.466 L 318.422 453.543 Z"/>
+        <path d="M 44.963 38.392 L 159.214 49.398 C 166.461 50.097 174.298 56.243 176.704 63.115 L 314.022 455.448 C 315.224 458.885 313.245 461.673 309.604 461.673 L 197.695 461.673 C 190.414 461.673 182.502 456.111 180.038 449.259 L 36.295 49.541 C 33.832 42.689 37.715 37.693 44.963 38.392 Z"/>
+      </g>
+    </mask>
+
+    <!-- Interlock masks: left link OVER right at upper crossing, UNDER right at lower crossing -->
+    <mask id="lcv-left-interlock" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="white"/>
+      <circle cx="256" cy="322" r="19" fill="black"/>
+    </mask>
+    <mask id="lcv-right-interlock" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="white"/>
+      <circle cx="256" cy="266" r="19" fill="black"/>
+    </mask>
+  </defs>
+
+  <!-- 1. Back agent-orchestration graph axes -->
+  <g mask="url(#lcv-back-knockout)" fill="none" stroke-linecap="round">
+    <path d="M 256 54 L 256 458 M 64 256 L 448 256" stroke="#7B93B2" stroke-width="7.5" stroke-dasharray="10 10" opacity="0.48"/>
+  </g>
+
+  <!-- 2. Outer Diamond Agent-DAG Loop -->
+  <g fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 64 256 L 256 54 L 448 256" stroke="url(#lcv-dag-top)"/>
+    <path d="M 64 256 L 256 458 L 448 256" stroke="url(#lcv-dag-bottom)"/>
+  </g>
+
+  <!-- 3. Official V emblem -->
+  <g mask="url(#lcv-v-knockout)">
+    <g transform="translate(121, 122) scale(0.54)">
+      <path d="M 318.422 453.543 L 463.705 49.541 C 466.168 42.689 462.285 37.693 455.037 38.392 L 340.786 49.398 C 333.539 50.097 325.71 56.246 323.316 63.121 L 188.843 449.216 C 186.447 456.091 190.414 461.673 197.695 461.673 L 308.901 461.673 C 312.541 461.673 316.497 458.893 317.729 455.466 L 318.422 453.543 Z" fill="url(#lcv-v-right)"/>
+      <path d="M 244.0 278.0 L 258.5 268.0 L 323.5 453.0 L 309.0 461.673 L 300.0 456.0 Z" fill="#1E2D40" opacity="0.28"/>
+      <path d="M 44.963 38.392 L 159.214 49.398 C 166.461 50.097 174.298 56.243 176.704 63.115 L 314.022 455.448 C 315.224 458.885 313.245 461.673 309.604 461.673 L 197.695 461.673 C 190.414 461.673 182.502 456.111 180.038 449.259 L 36.295 49.541 C 33.832 42.689 37.715 37.693 44.963 38.392 Z" fill="url(#lcv-v-left)"/>
+    </g>
+  </g>
+
+  <!-- 4. Interlocking chain links weaving across V -->
+  <g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <g mask="url(#lcv-right-interlock)">
+      <rect x="224" y="252" width="164" height="84" rx="42" stroke="url(#lcv-chain-r)" transform="rotate(15 306 294)"/>
+    </g>
+    <g mask="url(#lcv-left-interlock)">
+      <rect x="124" y="252" width="164" height="84" rx="42" stroke="url(#lcv-chain-l)" transform="rotate(-15 206 294)"/>
+    </g>
+  </g>
+
+  <!-- 5. Crisp Agent-DAG & Chain Terminal Nodes -->
+  <g>
+    <circle cx="256" cy="54" r="19" fill="url(#lcv-azure)"/>
+    <circle cx="256" cy="54" r="7" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="448" cy="256" r="19" fill="url(#lcv-indigo)"/>
+    <circle cx="448" cy="256" r="7" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="256" cy="458" r="19" fill="url(#lcv-mint)"/>
+    <circle cx="256" cy="458" r="7" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="64" cy="256" r="19" fill="url(#lcv-azure)"/>
+    <circle cx="64" cy="256" r="7" fill="#FFFFFF" opacity="0.92"/>
+    <!-- Chain anchor nodes -->
+    <circle cx="126.8" cy="315.2" r="11" fill="url(#lcv-azure)"/>
+    <circle cx="126.8" cy="315.2" r="4.2" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="385.2" cy="315.2" r="11" fill="url(#lcv-mint)"/>
+    <circle cx="385.2" cy="315.2" r="4.2" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+</svg>

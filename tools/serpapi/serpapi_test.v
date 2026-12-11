@@ -1,7 +1,7 @@
 module serpapi
 
 import context
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 @[heap]
 struct SerpApiFixtureState {

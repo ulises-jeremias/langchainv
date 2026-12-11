@@ -13,10 +13,10 @@ permissions and encryption-at-rest controls.
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.cache
-import ulises_jeremias.langchainv.llms.cache.sqlite
-import ulises_jeremias.langchainv.llms.fake
+import langchainv.llms
+import langchainv.llms.cache
+import langchainv.llms.cache.sqlite
+import langchainv.llms.fake
 
 fn main() {
 	backend := sqlite.new_cache('responses.sqlite', 1000, 64 * 1024 * 1024) or {

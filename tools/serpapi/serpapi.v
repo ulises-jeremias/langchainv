@@ -5,11 +5,11 @@ import context
 import json2
 import net.urllib
 import os
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.tools
+import langchainv.httputil
+import langchainv.tools
 
 const serpapi_endpoint = 'https://serpapi.com/search.json'
-const default_user_agent = 'github.com/ulises-jeremias/langchainv/tools/serpapi'
+const default_user_agent = 'github.com/vlang-science/langchainv/tools/serpapi'
 const default_max_results = 3
 const max_results_limit = 10
 const max_query_bytes = 4096

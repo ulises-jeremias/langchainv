@@ -5,8 +5,8 @@ import context
 import json2
 import net.urllib
 import os
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
+import langchainv.httputil
+import langchainv.schema
 
 const notion_api_base_url = 'https://api.notion.com/v1'
 const notion_api_version = '2026-03-11'

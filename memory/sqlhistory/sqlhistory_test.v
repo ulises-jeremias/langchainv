@@ -2,8 +2,8 @@ module sqlhistory
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools.sqldatabase
+import langchainv.schema
+import langchainv.tools.sqldatabase
 
 @[heap]
 struct HistoryFixtureState {

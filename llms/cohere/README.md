@@ -5,10 +5,10 @@ injectable bounded HTTP transport.
 
 ```v
 import context
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.llms.cohere
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
+import langchainv.llms.cohere
 
 mut ctx := context.background()
 client := cohere.new_default_client('your-api-key')!

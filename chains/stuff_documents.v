@@ -3,7 +3,7 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const default_stuff_documents_key = 'input_documents'
 const default_stuff_document_variable = 'context'

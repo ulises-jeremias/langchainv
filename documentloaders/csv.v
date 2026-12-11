@@ -4,8 +4,8 @@ module documentloaders
 import context
 import encoding.csv as csv_parser
 import json2
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.schema
+import langchainv.textsplitter
 
 const default_max_csv_bytes = i64(16 * 1024 * 1024)
 const default_max_csv_output_bytes = i64(16 * 1024 * 1024)

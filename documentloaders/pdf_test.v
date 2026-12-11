@@ -2,7 +2,7 @@ module documentloaders
 
 import context
 import os
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn create_pdf_loader_fixture(contents []string) !string {
 	path := os.join_path(os.temp_dir(), 'langchainv-pdf-loader-${os.getpid()}.pdf')

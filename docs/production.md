@@ -30,7 +30,7 @@ plan to operate.
   output before using it, and put authorization checks in the application
   before a tool can read or change external state.
 
-Read the [security policy](https://github.com/ulises-jeremias/langchainv/blob/main/SECURITY.md)
+Read the [security policy](https://github.com/vlang-science/langchainv/blob/main/SECURITY.md)
 before deploying a new integration.
 
 ## Set resource and spend limits
@@ -98,7 +98,7 @@ container and must not share production credentials or data.
 
 Before release:
 
-1. Run the [offline examples](https://github.com/ulises-jeremias/langchainv/tree/main/examples)
+1. Run the [offline examples](https://github.com/vlang-science/langchainv/tree/main/examples)
    and focused tests for the packages you use.
 2. Check the [provider catalog]({{ '/providers/' | relative_url }}) for
    streaming support, authentication, provisioning, and request limits.
@@ -111,8 +111,8 @@ Before release:
 
 ## Related guides
 
-- [Security policy](https://github.com/ulises-jeremias/langchainv/blob/main/SECURITY.md)
-- [HTTP transport](https://github.com/ulises-jeremias/langchainv/blob/main/httputil/README.md)
-- [Model contract and callbacks](https://github.com/ulises-jeremias/langchainv/blob/main/llms/README.md)
-- [SQL database tool](https://github.com/ulises-jeremias/langchainv/blob/main/tools/sqldatabase/README.md)
-- [Contribution and CI workflow](https://github.com/ulises-jeremias/langchainv/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/vlang-science/langchainv/blob/main/SECURITY.md)
+- [HTTP transport](https://github.com/vlang-science/langchainv/blob/main/httputil/README.md)
+- [Model contract and callbacks](https://github.com/vlang-science/langchainv/blob/main/llms/README.md)
+- [SQL database tool](https://github.com/vlang-science/langchainv/blob/main/tools/sqldatabase/README.md)
+- [Contribution and CI workflow](https://github.com/vlang-science/langchainv/blob/main/CONTRIBUTING.md)

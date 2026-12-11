@@ -1,6 +1,6 @@
 module main
 
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn main() {
 	text := 'LangChainV splits long text into overlapping chunks.\n\nParagraph boundaries are preferred, then lines and words. Unicode code points remain intact.'

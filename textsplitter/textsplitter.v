@@ -3,7 +3,7 @@ module textsplitter
 
 import json2
 import encoding.utf8
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const default_separators = ['\n\n', '\n', ' ', '']
 const default_max_fallback_runes = 4096

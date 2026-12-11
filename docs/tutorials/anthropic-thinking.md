@@ -25,9 +25,9 @@ Save this as `anthropic_thinking.v`:
 import context
 import json2
 import os
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.anthropic
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.anthropic
+import langchainv.schema
 
 fn main() {
 	api_key := os.getenv('ANTHROPIC_API_KEY').trim_space()
@@ -78,5 +78,5 @@ v run anthropic_thinking.v
   raw error body in status errors.
 
 For no-key application tests, use the [offline model tutorial](../offline-model-tests/).
-See the [Anthropic adapter guide](https://github.com/ulises-jeremias/langchainv/blob/main/llms/anthropic/README.md)
+See the [Anthropic adapter guide](https://github.com/vlang-science/langchainv/blob/main/llms/anthropic/README.md)
 for streaming support and other limits.

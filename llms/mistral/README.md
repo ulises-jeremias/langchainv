@@ -6,9 +6,9 @@ OpenAI request and response implementation. The HTTP boundary translates
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.llms.mistral
+import langchainv.llms
+import langchainv.schema
+import langchainv.llms.mistral
 
 mut ctx := context.background()
 client := mistral.new_default_client('your-api-key')!
@@ -29,7 +29,8 @@ streamed requests.
 The upstream endpoint is documented as OpenAI-compatible at
 [`https://api.mistral.ai/v1`](https://docs.mistral.ai/resources/migration-guides).
 
-Set `Options.callbacks` to receive one generate-content start event before each request and then either an end event with the response or an error event.
+Set `Options.callbacks` to receive one generate-content start event before each request and
+then either an end event with the response or an error event.
 
 Set `Options.safe_prompt` to make Mistral prepend its safety prompt to every
 request; it is applied to streamed and non-streamed calls and omitted by

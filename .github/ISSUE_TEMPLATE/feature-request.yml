@@ -1,0 +1,35 @@
+name: 🚀 Feature Request
+description: Suggest a new AI engineering, provider, retriever, agent, or safety feature for LangChainV
+title: "(short issue description)"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the feature
+      description: A clear and concise description of the proposed capability and target package (`llms/`, `structured/`, `agents/`, `retrievers/`, `mcp/`, `a2a/`, `telemetry/`, `evals/`, `security/`).
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use Case & Contracts
+      description: Why is this needed, and what bounds, offline transport, or safety contracts apply?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Design
+      description: Sketch public Pure-V APIs and offline fake-transport verification strategy.
+    validations:
+      required: false
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I aligned this scope with `AGENTS.md`, `docs/ARCHITECTURE.md`, and `v.mod` zero-dependency invariants
+          required: true
+        - label: I may be able to implement this feature request
+          required: false

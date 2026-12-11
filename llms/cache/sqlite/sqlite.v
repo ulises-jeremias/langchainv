@@ -5,8 +5,8 @@ import context
 import db.sqlite
 import json2
 import sync
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.cache as responsecache
+import langchainv.llms
+import langchainv.llms.cache as responsecache
 
 const max_cache_entries = 100000
 const max_cache_bytes = i64(1024 * 1024 * 1024)

@@ -3,7 +3,7 @@ module zapier
 import context
 import json2
 import net.http
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 @[heap]
 struct ZapierMCPFixtureState {

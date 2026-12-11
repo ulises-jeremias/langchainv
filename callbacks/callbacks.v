@@ -4,8 +4,8 @@ module callbacks
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.schema
 
 // Handler receives optional lifecycle events. Implementations should be quick
 // and must not mutate request-owned values.

@@ -77,7 +77,7 @@ passes at most 16 KiB of each row to the splitter by default. Specify
 
 ```v
 import context
-import ulises_jeremias.langchainv.documentloaders
+import langchainv.documentloaders
 
 csv_text := 'question,answer\nWhy?,Because.'
 mut ctx := context.background()
@@ -103,13 +103,14 @@ narrow that set. Traversal is
 bounded by 10,000 entries and documents, 16 MiB per file, and 64 MiB total
 input and document output by default. Raise `max_depth`, `max_entries`,
 `max_documents`, `max_file_bytes`, `max_input_bytes`, or `max_output_bytes` to
-change those limits. `csv_columns` selects CSV columns. Errors reading or listing a selected path are returned to
+change those limits. `csv_columns` selects CSV columns. Errors reading or listing a selected
+path are returned to
 the caller. `max_split_input_bytes` bounds each input passed to
 `load_and_split`, which requires a `textsplitter.BoundedTextSplitter`.
 
 ```v
 import context
-import ulises_jeremias.langchainv.documentloaders
+import langchainv.documentloaders
 
 mut ctx := context.background()
 loader := documentloaders.new_recursive_directory_loader(

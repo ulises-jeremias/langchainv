@@ -4,10 +4,10 @@ module googleai
 import context
 import encoding.base64
 import json2
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 const default_base_url = 'https://generativelanguage.googleapis.com/v1beta'
 const default_model = 'gemini-3.6-flash'

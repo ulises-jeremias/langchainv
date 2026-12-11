@@ -2,11 +2,11 @@
 module maritaca
 
 import context
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.openai
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.llms.openai
+import langchainv.schema
 
 const default_base_url = 'https://chat.maritaca.ai/api'
 const default_model = 'sabia-4'

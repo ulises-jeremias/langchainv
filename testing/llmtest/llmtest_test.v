@@ -2,8 +2,8 @@ module llmtest
 
 import context
 import sync
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.schema
 
 struct FixtureModel {
 	state &FixtureState

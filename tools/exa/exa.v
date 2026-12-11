@@ -4,8 +4,8 @@ module exa
 import context
 import json2
 import os
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.tools
+import langchainv.httputil
+import langchainv.tools
 
 const exa_search_endpoint = 'https://api.exa.ai/search'
 const default_max_results = 3

@@ -7,8 +7,8 @@ import net.http
 import net.urllib
 import os
 import sync
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
+import langchainv.httputil
+import langchainv.schema
 
 const default_base_url = 'https://api.getzep.com/api/v2'
 const max_response_bytes = 4 * 1024 * 1024

@@ -6,10 +6,10 @@ import json2
 import math
 import rand
 import strconv
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools.sqldatabase
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.schema
+import langchainv.tools.sqldatabase
+import langchainv.vectorstores
 
 const default_database_name = 'langchain'
 const default_embedding_table = 'langchain_dolt_embedding'

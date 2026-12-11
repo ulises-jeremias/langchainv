@@ -1,12 +1,12 @@
 # Zep chat history
 
-`ulises_jeremias.langchainv.memory.zep` implements the Zep chat-history
+`langchainv.memory.zep` implements the Zep chat-history
 adapter over the API v2 session-memory endpoints used by LangChainGo.
 
 ```v
 import context
 import os
-import ulises_jeremias.langchainv.memory.zep
+import langchainv.memory.zep
 
 mut history := zep.new_chat_message_history(zep.Options{
 	api_key:    os.getenv('ZEP_API_KEY')
@@ -41,5 +41,6 @@ removed. `close` prevents future calls but does not own or close an injected
 HTTP client.
 
 For offline tests, inject an `httputil.HTTPClient` with
-`new_chat_message_history_with_client`. The [runnable walkthrough](../../docs/tutorials/zep-chat-history.md)
+`new_chat_message_history_with_client`. The
+[runnable walkthrough](../../docs/tutorials/zep-chat-history.md)
 reads a session by default and requires a second opt-in before appending data.

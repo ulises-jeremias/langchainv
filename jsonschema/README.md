@@ -6,7 +6,8 @@ properties and required names, array item definitions, inclusive and exclusive
 numeric bounds, string minLength/maxLength, array minItems/maxItems, and the
 boolean form of `additionalProperties`, a string `format` name, and schema
 composition through `all_of`, `any_of`, `one_of`, and `not`. `to_any()`
-produces a validated `json2.Any` tree, and `encode()` serializes it. Empty `properties` maps are emitted as `{}` to match
+produces a validated `json2.Any` tree, and `encode()` serializes it. Empty `properties` maps
+are emitted as `{}` to match
 the upstream Definition shape.
 
 Definition validation rejects misplaced type-specific fields, invalid or

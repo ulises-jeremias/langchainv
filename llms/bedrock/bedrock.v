@@ -6,10 +6,10 @@ import encoding.base64
 import hash.crc32
 import json2
 import math
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 const default_model = 'anthropic.claude-3-5-haiku-20241022-v1:0'
 const max_request_bytes = 5 * 1024 * 1024

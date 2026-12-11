@@ -4,7 +4,7 @@ module mongodb
 import context
 import json2
 import sync
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const default_max_messages = 1024
 const max_messages_limit = 4096

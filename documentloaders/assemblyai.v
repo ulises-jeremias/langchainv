@@ -6,8 +6,8 @@ import json2
 import net.urllib
 import os
 import time
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
+import langchainv.httputil
+import langchainv.schema
 
 const assemblyai_api_base_url = 'https://api.assemblyai.com/v2'
 const default_assemblyai_max_poll_requests = 200

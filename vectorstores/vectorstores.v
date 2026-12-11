@@ -5,8 +5,8 @@ import context
 import json2
 import math
 import sync
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.schema
+import langchainv.embeddings
+import langchainv.schema
 
 // SearchOptions configures similarity queries.
 pub struct SearchOptions {

@@ -44,4 +44,4 @@ because each step needs the answer from the previous step.
 Live providers may charge for each request and enforce request-rate limits.
 Start with one worker when using a provider, then raise the limit only after
 checking its concurrency and quota rules. For option details, see the
-[chains guide](https://github.com/ulises-jeremias/langchainv/blob/main/chains/README.md).
+[chains guide](https://github.com/vlang-science/langchainv/blob/main/chains/README.md).

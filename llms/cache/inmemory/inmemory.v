@@ -4,9 +4,9 @@ module inmemory
 import context
 import json2
 import sync
-import ulises_jeremias.langchainv.llms.cache as responsecache
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms.cache as responsecache
+import langchainv.llms
+import langchainv.schema
 
 @[heap]
 struct State {

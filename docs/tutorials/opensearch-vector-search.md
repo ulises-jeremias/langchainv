@@ -37,7 +37,7 @@ loopback HTTP is available for local development.
 ## Index and search
 
 After provisioning, use `add_documents` and `similarity_search` as described in
-[`vectorstores/opensearch`](https://github.com/ulises-jeremias/langchainv/tree/main/vectorstores/opensearch).
+[`vectorstores/opensearch`](https://github.com/vlang-science/langchainv/tree/main/vectorstores/opensearch).
 Writes use the Bulk API and are bounded to 64 documents per call. Search
 supports namespace and exact scalar metadata filters. The vector source field
 is omitted by default; set `SearchOptions.include_vectors` to return stored

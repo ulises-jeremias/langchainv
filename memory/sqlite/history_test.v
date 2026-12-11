@@ -3,7 +3,7 @@ module sqlite
 import context
 import os
 import time
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 fn test_sqlite_chat_message_history_round_trip_limit_and_clear() {
 	history := new_sqlite_chat_message_history(':memory:', 'window-test', 2, 1024) or { panic(err) }

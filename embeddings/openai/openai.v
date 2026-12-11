@@ -3,8 +3,8 @@ module openai
 
 import context
 import json2
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_base_url = 'https://api.openai.com/v1'
 const default_model = 'text-embedding-3-small'

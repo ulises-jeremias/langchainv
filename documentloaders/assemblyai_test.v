@@ -1,7 +1,7 @@
 module documentloaders
 
 import context
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 const assemblyai_test_id = '59833787-2cf9-4fdf-8782-e53db20768a5'
 

@@ -2,8 +2,8 @@ module bedrock
 
 import context
 import net.http
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 struct FakeHTTPClient {
 	state &FakeHTTPState

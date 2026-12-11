@@ -7,9 +7,9 @@ import math
 import math.bits
 import rand
 import strconv
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.schema
+import langchainv.vectorstores
 import db.redis as redis_client
 
 const max_documents_per_write = 64

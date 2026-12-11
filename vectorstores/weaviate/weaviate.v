@@ -7,10 +7,10 @@ import math
 import net.http
 import net.urllib
 import rand
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.httputil
+import langchainv.schema
+import langchainv.vectorstores
 
 const default_namespace = 'default'
 const default_text_key = 'text'

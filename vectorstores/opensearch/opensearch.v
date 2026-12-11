@@ -8,10 +8,10 @@ import math
 import net.http
 import net.urllib
 import rand
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.httputil
+import langchainv.schema
+import langchainv.vectorstores
 
 const max_documents_per_write = 64
 const max_payload_bytes = 4 * 1024 * 1024

@@ -4,18 +4,20 @@ module perplexity
 import context
 import json2
 import os
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.openai
-import ulises_jeremias.langchainv.tools
+import langchainv.httputil
+import langchainv.llms
+import langchainv.llms.openai
+import langchainv.tools
 
 const default_model = 'sonar'
 const perplexity_base_url = 'https://api.perplexity.ai'
 const max_query_bytes = 8192
 
-// Model names currently supported by the Perplexity Sonar API.
+// model_sonar selects the standard Perplexity Sonar chat model.
 pub const model_sonar = 'sonar'
+// model_sonar_reasoning selects the Perplexity Sonar reasoning model.
 pub const model_sonar_reasoning = 'sonar-reasoning'
+// model_sonar_deep_research selects the Perplexity Sonar deep research model.
 pub const model_sonar_deep_research = 'sonar-deep-research'
 
 // Tool sends searches to Perplexity's OpenAI-compatible Chat Completions API.

@@ -3,7 +3,7 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 // SequentialChain runs each child chain with the accumulated named values.
 pub struct SequentialChain {

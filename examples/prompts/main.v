@@ -1,7 +1,7 @@
 module main
 
 import json2
-import ulises_jeremias.langchainv.prompts
+import langchainv.prompts
 
 fn main() {
 	template := prompts.StringTemplate{

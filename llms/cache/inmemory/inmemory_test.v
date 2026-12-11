@@ -2,8 +2,8 @@ module inmemory
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.schema
 
 fn test_cache_rejects_invalid_capacity() {
 	new_cache(0) or {

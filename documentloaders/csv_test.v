@@ -1,7 +1,7 @@
 module documentloaders
 
 import context
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn test_csv_loader_formats_each_row_and_keeps_one_based_row_metadata() {
 	mut ctx := context.background()

@@ -1,0 +1,8 @@
+{
+  "name": "langchainv-danger-checks",
+  "private": true,
+  "description": "Fork-safe Danger.js PR policy checks for vlang-science/langchainv",
+  "dependencies": {
+    "danger": "14.1.0"
+  }
+}

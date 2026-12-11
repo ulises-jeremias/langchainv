@@ -1,7 +1,7 @@
 module documentloaders
 
 import context
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 const notion_page_id = '59833787-2cf9-4fdf-8782-e53db20768a5'
 const notion_nested_block_id = 'c02fc1d3-db8b-45c5-a222-27595b15aea7'

@@ -6,10 +6,10 @@ import json2
 import math
 import rand
 import strconv
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools.sqldatabase
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.schema
+import langchainv.tools.sqldatabase
+import langchainv.vectorstores
 
 const max_documents_per_write = 64
 const max_payload_bytes = 4 * 1024 * 1024

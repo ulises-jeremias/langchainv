@@ -4,8 +4,8 @@ module mistral
 import context
 import json2
 import math
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_base_url = 'https://api.mistral.ai/v1'
 const default_model = 'mistral-embed'

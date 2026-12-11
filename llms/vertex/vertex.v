@@ -2,11 +2,11 @@
 module vertex
 
 import context
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.googleai
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.llms.googleai
+import langchainv.schema
 
 const default_endpoint = 'https://aiplatform.googleapis.com'
 const default_location = 'us-central1'

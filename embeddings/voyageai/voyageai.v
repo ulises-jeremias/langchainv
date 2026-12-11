@@ -4,8 +4,8 @@ module voyageai
 import context
 import json2
 import math
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_base_url = 'https://api.voyageai.com/v1'
 const default_model = 'voyage-2'

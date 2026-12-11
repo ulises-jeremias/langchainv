@@ -1,11 +1,11 @@
 # Output parsers
 
-`ulises_jeremias.langchainv.outputparser` converts generated text into values
+`langchainv.outputparser` converts generated text into values
 from `json2.Any`. The package currently provides `Simple`, `BooleanParser`,
 `CommaSeparatedList`, `RegexParser`, `RegexDict`, `Structured`, and `Combining`.
 
 ```v
-import ulises_jeremias.langchainv.outputparser
+import langchainv.outputparser
 
 pattern := 'Question: (?P<question>.*)' + '\n' + 'Answer: (?P<answer>.*)'
 parser := outputparser.new_regex_parser(pattern)!

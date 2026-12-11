@@ -41,5 +41,5 @@ keys passed to `chains.call`.
 
 - Review [memory policies](../conversation-memory/) before keeping conversation
   history beyond one process.
-- Read the [agent guide](https://github.com/ulises-jeremias/langchainv/blob/main/agents/README.md)
+- Read the [agent guide](https://github.com/vlang-science/langchainv/blob/main/agents/README.md)
   for action limits, tool behavior, callbacks, and executor options.

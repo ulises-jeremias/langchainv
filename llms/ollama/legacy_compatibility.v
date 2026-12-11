@@ -3,7 +3,7 @@ module ollama
 import context
 import json2
 import strconv
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 const num_gqa_removed_version = '0.1.39'
 const numa_removed_version = '0.4.0'

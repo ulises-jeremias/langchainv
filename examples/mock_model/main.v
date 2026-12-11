@@ -1,9 +1,9 @@
 module main
 
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.testing.llmtest
+import langchainv.llms
+import langchainv.schema
+import langchainv.testing.llmtest
 
 fn main() {
 	model := llmtest.new_mock_model(llms.Response{

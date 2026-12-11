@@ -2,10 +2,10 @@ module main
 
 import context
 import json2
-import ulises_jeremias.langchainv.agents
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools
+import langchainv.agents
+import langchainv.llms
+import langchainv.schema
+import langchainv.tools
 
 @[heap]
 struct DemoModelState {

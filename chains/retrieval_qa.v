@@ -3,9 +3,9 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.prompts
+import langchainv.schema
 
 const default_retrieval_k = 4
 const max_retrieval_documents = 128

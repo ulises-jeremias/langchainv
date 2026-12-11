@@ -5,8 +5,8 @@ import context
 import json2
 import strconv
 import sync
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools.sqldatabase
+import langchainv.schema
+import langchainv.tools.sqldatabase
 
 const default_max_messages = 1024
 const max_messages_limit = 4096

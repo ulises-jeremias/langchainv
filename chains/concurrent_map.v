@@ -4,7 +4,7 @@ module chains
 import context
 import json2
 import sync
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const max_document_map_concurrency = 5
 

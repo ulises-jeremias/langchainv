@@ -1,7 +1,7 @@
 module textsplitter
 
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 struct RuneTokenizer {}
 

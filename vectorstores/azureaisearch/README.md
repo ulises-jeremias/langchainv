@@ -67,7 +67,7 @@ filtering. Metadata predicates are not mapped to index fields by this adapter.
 
 ```v wip
 import os
-import ulises_jeremias.langchainv.vectorstores.azureaisearch as azure_search
+import langchainv.vectorstores.azureaisearch as azure_search
 
 service_name := os.getenv('AZURE_SEARCH_SERVICE')
 store := azure_search.new_store(embedder, azure_search.Options{

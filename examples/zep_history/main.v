@@ -2,8 +2,8 @@ module main
 
 import context
 import os
-import ulises_jeremias.langchainv.memory.zep
-import ulises_jeremias.langchainv.schema
+import langchainv.memory.zep
+import langchainv.schema
 
 fn main() {
 	if os.getenv('LANGCHAINV_ALLOW_LIVE_EXAMPLES') != '1' {

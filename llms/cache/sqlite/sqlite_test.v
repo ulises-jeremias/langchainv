@@ -4,8 +4,8 @@ import context
 import json2
 import os
 import time
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.cache
+import langchainv.llms
+import langchainv.llms.cache
 
 fn test_sqlite_cache_persists_response_across_reopen() {
 	path := os.join_path(os.temp_dir(), 'langchainv-cache-${os.getpid()}-${time.now().unix_nano()}.sqlite')

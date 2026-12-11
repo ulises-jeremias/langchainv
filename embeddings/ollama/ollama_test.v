@@ -3,7 +3,7 @@ module ollama
 import context
 import net.http
 import time
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 struct FakeHTTPClient {
 	state &FakeHTTPState

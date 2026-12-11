@@ -6,10 +6,10 @@ import encoding.html as html_entities
 import json2
 import net.html
 import net.urllib
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.tools
+import langchainv.httputil
+import langchainv.tools
 
-const default_user_agent = 'github.com/ulises-jeremias/langchainv/tools/duckduckgo'
+const default_user_agent = 'github.com/vlang-science/langchainv/tools/duckduckgo'
 const default_max_results = 1
 const max_results_limit = 30
 const max_query_bytes = 4096
