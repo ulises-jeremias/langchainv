@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Sequential single-package test and example runner for langchainv (workstation & CI memory safe).
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LC_ROOT="$(dirname "${SCRIPT_DIR}")"
+VMODULES_PARENT="$(dirname "${LC_ROOT}")"
+LC_DIRNAME="$(basename "${LC_ROOT}")"
+
+prod_mode=0
+stats_mode=0
+skip_examples=0
+examples_only=0
+
+for arg in "$@"; do
+    case "${arg}" in
+        --prod) prod_mode=1 ;;
+        --stats) stats_mode=1 ;;
+        --skip-examples) skip_examples=1 ;;
+        --examples-only) examples_only=1 ;;
+        -h|--help)
+            echo "Usage: bin/test [--prod] [--stats] [--skip-examples] [--examples-only]"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: ${arg}" >&2
+            exit 2
+            ;;
+    esac
+done
+
+if [[ ${examples_only} -eq 1 && ${skip_examples} -eq 1 ]]; then
+    echo "Error: --examples-only cannot be combined with --skip-examples" >&2
+    exit 2
+fi
+
+flags=(-no-parallel -cc gcc)
+if [[ ${prod_mode} -eq 1 ]]; then
+    flags+=(-prod)
+    if [[ "$(uname -s)" == "Linux" ]]; then
+        flags+=(-cflags -fno-lto)
+    fi
+fi
+if [[ ${stats_mode} -eq 1 ]]; then
+    flags+=(-stats)
+fi
+
+if [[ ${examples_only} -eq 0 ]]; then
+    packages=(
+        schema jsonschema structured llms llms/fake llms/cache llms/cache/inmemory
+        llms/cache/sqlite llms/middleware llms/openai llms/llamafile llms/llamav
+        llms/local llms/bedrock llms/anthropic llms/cohere llms/ernie llms/maritaca
+        llms/mistral llms/huggingface llms/cloudflare llms/ollama llms/googleai
+        llms/vertex llms/watsonx callbacks chains agents prompts outputparser
+        retrievers memory memory/sqlite memory/sqlhistory memory/mongodb memory/zep
+        mcp/bridge a2a telemetry evals security testing/llmtest util/alloydbutil
+        util/cloudsqlutil embeddings embeddings/openai embeddings/ollama
+        embeddings/googleai embeddings/jina embeddings/mistral embeddings/voyageai
+        embeddings/huggingface embeddings/bedrock vectorstores
+        vectorstores/azureaisearch vectorstores/chroma vectorstores/dolt
+        vectorstores/mariadb vectorstores/milvus vectorstores/opensearch
+        vectorstores/pgvector vectorstores/redis vectorstores/mongodb
+        vectorstores/qdrant vectorstores/pinecone vectorstores/weaviate
+        tools tools/duckduckgo tools/perplexity tools/serpapi tools/wikipedia
+        tools/exa tools/scraper tools/sqldatabase tools/zapier
+        documentloaders textsplitter httputil
+    )
+    cd "${VMODULES_PARENT}"
+    for pkg in "${packages[@]}"; do
+        echo "==> Testing ./${LC_DIRNAME}/${pkg}"
+        VJOBS=1 v "${flags[@]}" test "./${LC_DIRNAME}/${pkg}"
+    done
+    find "${LC_ROOT}" -type f \( -name '*_test' -o -name '*_test.exe' \) -delete
+    echo "All LangChainV package tests passed."
+fi
+
+if [[ ${skip_examples} -eq 0 ]]; then
+    cd "${VMODULES_PARENT}"
+    while IFS= read -r -d '' file; do
+        echo "==> Compiling & running example: ${file}"
+        out_bin="${file}.bin"
+        VJOBS=1 v "${flags[@]}" -o "${out_bin}" "${file}"
+        env -u LANGCHAINV_ALLOW_LIVE_EXAMPLES "${out_bin}" > /dev/null
+        rm -f "${out_bin}"
+    done < <(find "${LC_ROOT}/examples" -type f -name 'main.v' -print0 | sort -z)
+    echo "All LangChainV examples compiled and ran cleanly."
+fi

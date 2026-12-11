@@ -3,9 +3,9 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.memory
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
+import langchainv.memory
+import langchainv.prompts
+import langchainv.schema
 
 const default_refine_input_key = 'input_documents'
 const default_refine_document_variable = 'context'

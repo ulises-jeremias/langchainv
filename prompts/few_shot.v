@@ -9,6 +9,7 @@ pub interface ExampleSelector {
 	select_examples(input_variables map[string]string) []map[string]string
 }
 
+// FewShotPromptTemplate formats fixed or selector-chosen examples around a prompt.
 pub struct FewShotPromptTemplate {
 	example_prompt StringTemplate
 	examples       []map[string]string

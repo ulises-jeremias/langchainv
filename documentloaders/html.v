@@ -5,8 +5,8 @@ import context
 import encoding.html as html_entities
 import json2
 import net.html
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.schema
+import langchainv.textsplitter
 
 const default_max_html_bytes = i64(16 * 1024 * 1024)
 const max_html_documents = 10_000

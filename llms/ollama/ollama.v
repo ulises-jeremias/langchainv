@@ -6,10 +6,10 @@ import encoding.base64
 import json2
 import math
 import time
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 const default_base_url = 'http://127.0.0.1:11434'
 const max_request_bytes = 8 * 1024 * 1024

@@ -1,7 +1,7 @@
 module prompts
 
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 fn test_multimodal_prompt_renders_text_and_image_parts() {
 	prompt := MultimodalPromptTemplate{

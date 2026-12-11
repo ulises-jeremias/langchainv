@@ -2,9 +2,9 @@
 module agents
 
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools
+import langchainv.llms
+import langchainv.schema
+import langchainv.tools
 
 // OpenAIFunctionsAgentOptions configures the function-calling preset.
 pub struct OpenAIFunctionsAgentOptions {

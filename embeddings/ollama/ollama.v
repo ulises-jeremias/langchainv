@@ -5,8 +5,8 @@ import context
 import json2
 import math
 import time
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_base_url = 'http://127.0.0.1:11434'
 const max_request_bytes = 8 * 1024 * 1024

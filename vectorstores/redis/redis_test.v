@@ -2,8 +2,8 @@ module redis
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.schema
+import langchainv.vectorstores
 import db.redis as redis_client
 
 struct RedisFixtureEmbedder {}

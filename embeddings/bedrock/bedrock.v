@@ -4,8 +4,8 @@ module bedrock
 import context
 import json2
 import math
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_model = 'amazon.titan-embed-text-v2:0'
 const max_request_bytes = 1024 * 1024

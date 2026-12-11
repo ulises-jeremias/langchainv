@@ -13,7 +13,7 @@ delete those records before exit. Both services may incur charges.
 
 ## Prepare the index
 
-Use the [Azure AI Search adapter guide](https://github.com/ulises-jeremias/langchainv/blob/main/vectorstores/azureaisearch/README.md)
+Use the [Azure AI Search adapter guide](https://github.com/vlang-science/langchainv/blob/main/vectorstores/azureaisearch/README.md)
 to create the `knowledge` index. Call `store.create_index(mut ctx, 1536)!` to
 use Azure's create-only POST endpoint; it fails if the index already exists
 and never updates or replaces it. The example uses the default `id`, `content`,
@@ -53,4 +53,4 @@ the offline path.
    `langchainv-live-example` namespace manually.
 
 For an offline walkthrough, use the [retrieval QA tutorial](../retrieval-qa/)
-and the [offline example](https://github.com/ulises-jeremias/langchainv/blob/main/examples/retrieval_qa/main.v).
+and the [offline example](https://github.com/vlang-science/langchainv/blob/main/examples/retrieval_qa/main.v).

@@ -1,8 +1,8 @@
 // Package agents provides initialization helpers for supported agent presets.
 module agents
 
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.tools
+import langchainv.llms
+import langchainv.tools
 
 // AgentType selects a built-in agent preset for initialize_agent.
 pub enum AgentType {

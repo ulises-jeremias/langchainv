@@ -5,9 +5,9 @@ an API key and optionally choose a model or compatible base URL:
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.maritaca
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.maritaca
+import langchainv.schema
 
 mut ctx := context.background()
 client := maritaca.new_default_client('your-api-key')!

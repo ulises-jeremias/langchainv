@@ -3,9 +3,9 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.prompts
+import langchainv.schema
 
 // ChatLLMChain formats a chat prompt and sends the messages to a chat model.
 pub struct ChatLLMChain {

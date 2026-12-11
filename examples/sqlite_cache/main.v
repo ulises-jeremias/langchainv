@@ -3,11 +3,11 @@ module main
 import context
 import os
 import time
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.cache
-import ulises_jeremias.langchainv.llms.cache.sqlite
-import ulises_jeremias.langchainv.llms.fake
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.cache
+import langchainv.llms.cache.sqlite
+import langchainv.llms.fake
+import langchainv.schema
 
 fn main() {
 	path := os.join_path(os.temp_dir(), 'langchainv-cache-example-${os.getpid()}-${time.now().unix_nano()}.sqlite')

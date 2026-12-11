@@ -4,7 +4,7 @@ module memory
 import context
 import json2
 import sync
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 // InMemoryChatMessageHistory is a concurrency-safe, process-local message store.
 pub struct InMemoryChatMessageHistory {

@@ -2,9 +2,9 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.memory
-import ulises_jeremias.langchainv.prompts
+import langchainv.llms
+import langchainv.memory
+import langchainv.prompts
 
 struct ConstitutionalFakeModel {}
 

@@ -13,7 +13,7 @@ do not require a Dolt server.
 
 ## Provision deliberately
 
-The [adapter guide](https://github.com/ulises-jeremias/langchainv/blob/main/vectorstores/dolt/README.md)
+The [adapter guide](https://github.com/vlang-science/langchainv/blob/main/vectorstores/dolt/README.md)
 shows the setup calls. `initialize_tables` creates two tables if absent and
 does not migrate existing schemas. `create_vector_index` is a separate call:
 Dolt's JSON vector index is alpha, and building it may consume significant

@@ -6,9 +6,9 @@ OpenAI request and response implementation. The HTTP boundary translates
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.llms.mistral
+import langchainv.llms
+import langchainv.schema
+import langchainv.llms.mistral
 
 mut ctx := context.background()
 client := mistral.new_default_client('your-api-key')!

@@ -5,9 +5,9 @@ import context
 import os
 import strconv
 import time
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.llms
+import langchainv.schema
 
 const env_bin = 'LOCAL_LLM_BIN'
 const env_args = 'LOCAL_LLM_ARGS'

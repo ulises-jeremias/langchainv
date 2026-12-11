@@ -77,7 +77,7 @@ passes at most 16 KiB of each row to the splitter by default. Specify
 
 ```v
 import context
-import ulises_jeremias.langchainv.documentloaders
+import langchainv.documentloaders
 
 csv_text := 'question,answer\nWhy?,Because.'
 mut ctx := context.background()
@@ -109,7 +109,7 @@ the caller. `max_split_input_bytes` bounds each input passed to
 
 ```v
 import context
-import ulises_jeremias.langchainv.documentloaders
+import langchainv.documentloaders
 
 mut ctx := context.background()
 loader := documentloaders.new_recursive_directory_loader(

@@ -28,7 +28,7 @@ requests, are limited to 8 MiB.
 module main
 
 import json2
-import ulises_jeremias.langchainv.llms.openai
+import langchainv.llms.openai
 
 fn main() {
 	schema_definition := json2.decode[map[string]json2.Any]('{"type":"object","properties":{"answer":{"type":"string"}},"required":["answer"],"additionalProperties":false}', json2.DecoderOptions{}) or {

@@ -11,7 +11,7 @@ are rejected.
 module main
 
 import context
-import ulises_jeremias.langchainv.embeddings.mistral
+import langchainv.embeddings.mistral
 
 fn main() {
 	mut ctx := context.background()

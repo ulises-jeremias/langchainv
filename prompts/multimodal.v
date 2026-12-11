@@ -2,7 +2,7 @@
 module prompts
 
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const max_image_url_bytes = 8192
 

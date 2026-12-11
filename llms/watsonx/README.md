@@ -28,9 +28,9 @@ module main
 
 import context
 import os
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.watsonx
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.watsonx
+import langchainv.schema
 
 fn main() {
 	mut client := watsonx.new_default_client(watsonx.Options{

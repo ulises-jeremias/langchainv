@@ -2,8 +2,8 @@ module zep
 
 import context
 import net.http
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
+import langchainv.httputil
+import langchainv.schema
 
 struct FakeHTTPClient {
 	state &FakeHTTPState

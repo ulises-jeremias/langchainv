@@ -6,8 +6,8 @@ import crypto.sha256
 import encoding.base64
 import encoding.hex
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.schema
 
 // Backend stores responses under opaque, content-derived keys. Implementations
 // must honor context cancellation and must return an independent response value.

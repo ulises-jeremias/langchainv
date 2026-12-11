@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs" / "providers.md"
 LINK_PATTERN = re.compile(
-    r"https://github\.com/ulises-jeremias/langchainv/blob/main/"
+    r"https://github\.com/vlang-science/langchainv/blob/main/"
     r"((?:llms|embeddings|vectorstores)/[^)\s]+/README\.md)"
 )
 ADAPTER_GROUPS = ("llms", "embeddings", "vectorstores")

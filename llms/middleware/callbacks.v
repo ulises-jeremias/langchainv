@@ -2,9 +2,9 @@
 module middleware
 
 import context
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.llms
+import langchainv.schema
 
 // CallbackModel dispatches the shared model lifecycle around another model.
 // It is useful for provider adapters that do not expose their own callback

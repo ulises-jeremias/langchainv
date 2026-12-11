@@ -6,6 +6,50 @@ uses conventional commit prefixes in its history.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Changed
+
+- Migrated module ownership and namespace from `ulises_jeremias.langchainv`
+  (`v0.1.0`) to `vlang-science/langchainv` (`v.mod` `name: 'langchainv'`,
+  `import langchainv.*`, `docs/_config.yml` targeting
+  `https://vlang-science.github.io/langchainv/`), preserving MIT license and
+  `@ulises-jeremias` attribution.
+- Converted `.github/workflows/pages.yml` into a non-deploying documentation and
+  link validation workflow so portal publishing remains owned by
+  `vlang-science/vlang-science.github.io`.
+- Added DangerJS linked-issue enforcement (`dangerfile.js`, `.github/danger/*`,
+  `.github/workflows/danger.yml`), `v-lint.yml`, `bin/test`, and
+  `scripts/audit_public_docs.py` (`missing_public_docs=0`).
+
+### Added
+
+- `llms/llamav`: capability-gated local GGUF / `llama.v` CLI and HTTP inference
+  adapter without adding `vtl` to `v.mod` core dependencies.
+- `llms/streaming.v`: SSE/NDJSON `StreamChunkParser` and bounded
+  `BackpressureStream` implementing `llms.StreamFunc`.
+- `structured`: `StructuredParser` with markdown-fence extraction, trailing
+  comma repair, `jsonschema` validation, and bounded retry/repair loop.
+- `agents/tool_calling.v` & `agents/stateful.v`: strict JSON Schema tool-call
+  argument validation, `ToolCallPolicy` sanitization, and checkpointed
+  `StatefulExecutor` with SQLite/in-memory persistence, SHA-256 integrity
+  verification, and idempotent step resume.
+- `retrievers/hybrid.v`: hybrid BM25 + dense cosine Reciprocal Rank Fusion
+  (`RRF`) retriever with metadata filter predicates and deterministic chunk
+  provenance.
+- `mcp`: `LangChainMCPServer` and `MCPToolAdapter` bridging `tools.Tool` /
+  `schema.Document` to `vlib/mcp` (`2025-11-25` & `2026-07-28`).
+- `a2a`: typed `AgentCard`, HMAC-SHA256 signed `TaskEnvelope`, and offline
+  `TaskRouter`.
+- `telemetry/otel.v`: OTLP/JSON span exporter with secret redaction and
+  `OTelCallbackHandler`.
+- `evals`: deterministic exact-match, JSON Schema, trajectory, and
+  latency/token-budget graders.
+- `security/prompt_guard.v`: nonce-tagged untrusted-content isolation, indirect
+  prompt-injection detector, tool-call path/arg sanitizer, and secret redactor.
+- Offline end-to-end `examples/ai_engineering_slice/main.v` and `-prod`
+  benchmark `benchmarks/ai_slice_bench.v`.
+
 ## [0.1.0] - 2026-12-10
 
 ### Changed

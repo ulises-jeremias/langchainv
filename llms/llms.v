@@ -3,7 +3,7 @@ module llms
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 // StreamFunc receives an incremental generation chunk. Returning an error
 // stops generation and is propagated by the provider.

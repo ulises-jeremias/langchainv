@@ -4,8 +4,8 @@ module huggingface
 import context
 import json2
 import math
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
+import langchainv.embeddings
+import langchainv.httputil
 
 const default_base_url = 'https://router.huggingface.co/hf-inference'
 const default_model = 'sentence-transformers/all-MiniLM-L6-v2'

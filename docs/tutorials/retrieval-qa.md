@@ -37,7 +37,7 @@ data flow; use a real embedding model for semantic retrieval.
 The chain exposes options for retrieval count, document count, context bytes,
 prompt bytes, and optional source-document results. Remote vector stores have
 their own provisioning and filtering requirements; see the [vector store
-guides](https://github.com/ulises-jeremias/langchainv/tree/main/vectorstores).
+guides](https://github.com/vlang-science/langchainv/tree/main/vectorstores).
 
 ## Replace the fixtures
 

@@ -1,8 +1,8 @@
 module main
 
 import context
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.schema
+import langchainv.vectorstores
 
 struct DemoEmbedder {}
 

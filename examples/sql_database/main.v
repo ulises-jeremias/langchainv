@@ -2,7 +2,7 @@ module main
 
 import context
 import db
-import ulises_jeremias.langchainv.tools.sqldatabase
+import langchainv.tools.sqldatabase
 
 fn main() {
 	driver := db.open(db.DriverConfig{

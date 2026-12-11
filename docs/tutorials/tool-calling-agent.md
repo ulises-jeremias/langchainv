@@ -50,11 +50,11 @@ for function calling and tool schemas varies; check the chosen adapter's guide
 and test its HTTP behavior with an injected fake transport. The executor and
 tools can still be tested offline with a staged model like this example.
 
-See the [agents package guide](https://github.com/ulises-jeremias/langchainv/blob/main/agents/README.md)
+See the [agents package guide](https://github.com/vlang-science/langchainv/blob/main/agents/README.md)
 for ReAct agents, input/output keys, callbacks, cancellation, and current gaps.
 
 ## Next
 
 - Use the [offline mock model tutorial](../offline-model-tests/) for application tests.
-- Review the [security guidance](https://github.com/ulises-jeremias/langchainv/blob/main/SECURITY.md)
+- Review the [security guidance](https://github.com/vlang-science/langchainv/blob/main/SECURITY.md)
   before connecting tools that can change external state.

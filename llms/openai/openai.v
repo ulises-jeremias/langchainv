@@ -4,10 +4,10 @@ module openai
 import context
 import encoding.base64
 import json2
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 const default_base_url = 'https://api.openai.com/v1'
 const default_model = 'gpt-4o-mini'

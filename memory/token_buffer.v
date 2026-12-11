@@ -4,8 +4,8 @@ module memory
 import context
 import json2
 import sync
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.schema
 
 struct TokenBufferMemoryState {
 mut:

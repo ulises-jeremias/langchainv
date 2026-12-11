@@ -1,7 +1,7 @@
 module documentloaders
 
 import context
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn test_html_loader_uses_body_text_and_decodes_entities() {
 	loader := new_html_loader('<html><head><title>ignored</title></head><body><h1>Hello</h1><p>A &amp; B</p></body></html>', 0) or {

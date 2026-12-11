@@ -4,8 +4,8 @@ module documentloaders
 import context
 import json2
 import os
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.schema
+import langchainv.textsplitter
 
 const default_directory_max_depth = 1
 const default_directory_max_entries = 10_000

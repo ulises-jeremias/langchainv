@@ -6,9 +6,9 @@ model with `new_client_with_options`:
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.ernie
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.ernie
+import langchainv.schema
 
 mut ctx := context.background()
 client := ernie.new_default_client('your-qianfan-api-key')!

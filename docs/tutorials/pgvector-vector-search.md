@@ -43,4 +43,4 @@ are returned only when `SearchOptions.include_vectors` is enabled.
 The package's fake-engine tests make no database calls. For Cloud SQL or
 AlloyDB, connection setup and `vector` extension provisioning remain the
 application's responsibility; details are in the
-[package guide](https://github.com/ulises-jeremias/langchainv/blob/main/vectorstores/pgvector/README.md#cloud-sql-and-alloydb).
+[package guide](https://github.com/vlang-science/langchainv/blob/main/vectorstores/pgvector/README.md#cloud-sql-and-alloydb).

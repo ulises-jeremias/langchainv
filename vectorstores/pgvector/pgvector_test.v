@@ -2,9 +2,9 @@ module pgvector
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools.sqldatabase
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.schema
+import langchainv.tools.sqldatabase
+import langchainv.vectorstores
 
 struct PgvectorFixtureEmbedder {}
 

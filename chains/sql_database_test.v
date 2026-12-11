@@ -3,8 +3,8 @@ module chains
 import context
 import db
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.tools.sqldatabase
+import langchainv.llms
+import langchainv.tools.sqldatabase
 
 struct SQLScriptState {
 mut:

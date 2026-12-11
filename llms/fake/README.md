@@ -6,9 +6,9 @@ development.
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.fake
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.fake
+import langchainv.schema
 
 fn main() {
 	model := fake.new_fake_llm(['first response', 'second response'])

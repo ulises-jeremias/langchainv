@@ -3,10 +3,10 @@ module agents
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools
+import langchainv.llms
+import langchainv.prompts
+import langchainv.schema
+import langchainv.tools
 
 const default_react_output_key = 'output'
 const default_react_input_key = 'input'

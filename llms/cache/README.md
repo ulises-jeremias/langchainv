@@ -18,10 +18,10 @@ permissions and encryption-at-rest controls for your environment.
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.cache
-import ulises_jeremias.langchainv.llms.cache.inmemory
-import ulises_jeremias.langchainv.llms.openai
+import langchainv.llms
+import langchainv.llms.cache
+import langchainv.llms.cache.inmemory
+import langchainv.llms.openai
 import os
 
 fn main() {

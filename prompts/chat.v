@@ -2,8 +2,9 @@
 module prompts
 
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
+// ChatMessageTemplate pairs a role with a formatted text template.
 pub struct ChatMessageTemplate {
 pub:
 	role     schema.Role

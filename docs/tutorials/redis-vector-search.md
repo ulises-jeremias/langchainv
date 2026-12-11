@@ -12,7 +12,7 @@ tests run offline. The application owns the Redis connection and its lifecycle.
 
 ## Create the index explicitly
 
-Read the [Redis adapter guide](https://github.com/ulises-jeremias/langchainv/blob/main/vectorstores/redis/README.md)
+Read the [Redis adapter guide](https://github.com/vlang-science/langchainv/blob/main/vectorstores/redis/README.md)
 before connecting. `initialize_index(client, options, metadata_fields)` creates
 a FLAT/COSINE index by default. Set `Options.algorithm` to `HNSW` to explicitly
 create an approximate HNSW/COSINE index; tune it with bounded `hnsw_m` and

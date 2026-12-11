@@ -3,7 +3,7 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 // TransformFunc maps named inputs to named outputs and may return an error.
 pub type TransformFunc = fn (mut context.Context, map[string]json2.Any) !map[string]json2.Any

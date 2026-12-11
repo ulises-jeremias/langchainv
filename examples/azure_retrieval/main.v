@@ -3,13 +3,13 @@ module main
 import context
 import json2
 import os
-import ulises_jeremias.langchainv.chains
-import ulises_jeremias.langchainv.embeddings.openai as openai_embeddings
-import ulises_jeremias.langchainv.llms.openai as openai_llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
-import ulises_jeremias.langchainv.vectorstores.azureaisearch as azure_search
+import langchainv.chains
+import langchainv.embeddings.openai as openai_embeddings
+import langchainv.llms.openai as openai_llms
+import langchainv.prompts
+import langchainv.schema
+import langchainv.vectorstores
+import langchainv.vectorstores.azureaisearch as azure_search
 
 fn main() {
 	if os.getenv('LANGCHAINV_ALLOW_LIVE_EXAMPLES') != '1' {

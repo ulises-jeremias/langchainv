@@ -3,10 +3,10 @@ module agents
 
 import context
 import json2
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools
+import langchainv.callbacks
+import langchainv.llms
+import langchainv.schema
+import langchainv.tools
 
 const default_max_iterations = 15
 const hard_max_iterations = 1000

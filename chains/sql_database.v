@@ -3,10 +3,10 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools.sqldatabase
+import langchainv.llms
+import langchainv.prompts
+import langchainv.schema
+import langchainv.tools.sqldatabase
 
 const max_sql_question_bytes = 16384
 const max_sql_prompt_bytes_limit = 2097152

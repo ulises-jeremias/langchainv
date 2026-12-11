@@ -12,7 +12,7 @@ or MySQL driver:
 
 ```v
 import db
-import ulises_jeremias.langchainv.tools.sqldatabase
+import langchainv.tools.sqldatabase
 
 fn main() {
 	mut database := sqldatabase.new_sql_database(db.DriverConfig{

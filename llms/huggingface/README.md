@@ -8,9 +8,9 @@ the request.
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.llms.huggingface
+import langchainv.llms
+import langchainv.schema
+import langchainv.llms.huggingface
 
 mut ctx := context.background()
 client := huggingface.new_default_client('your-hf-token', 'Qwen/Qwen3-4B-Instruct-2507:fireworks-ai')!

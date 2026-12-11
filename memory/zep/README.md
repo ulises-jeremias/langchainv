@@ -1,12 +1,12 @@
 # Zep chat history
 
-`ulises_jeremias.langchainv.memory.zep` implements the Zep chat-history
+`langchainv.memory.zep` implements the Zep chat-history
 adapter over the API v2 session-memory endpoints used by LangChainGo.
 
 ```v
 import context
 import os
-import ulises_jeremias.langchainv.memory.zep
+import langchainv.memory.zep
 
 mut history := zep.new_chat_message_history(zep.Options{
 	api_key:    os.getenv('ZEP_API_KEY')

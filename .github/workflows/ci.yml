@@ -32,6 +32,9 @@ jobs:
       - name: Check CI package coverage and command policy
         run: python3 langchainv/scripts/check_ci_coverage.py
 
+      - name: Audit public documentation
+        run: python3 langchainv/scripts/audit_public_docs.py --root langchainv --summary
+
       - name: Setup pinned V compiler
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62 # v1.8
         with:
@@ -39,21 +42,21 @@ jobs:
 
       - name: Install under the V module path
         run: |
-          mkdir -p "$HOME/.vmodules/ulises_jeremias"
-          mv langchainv "$HOME/.vmodules/ulises_jeremias/langchainv"
+          mkdir -p "$HOME/.vmodules"
+          mv langchainv "$HOME/.vmodules/langchainv"
 
       - name: Verify V formatting
         run: |
-          cd "$HOME/.vmodules/ulises_jeremias/langchainv"
+          cd "$HOME/.vmodules/langchainv"
           v fmt -verify .
 
       - name: Compile Markdown examples
         run: |
-          cd "$HOME/.vmodules/ulises_jeremias/langchainv"
+          cd "$HOME/.vmodules/langchainv"
           v check-md -hide-warnings -skip-line-length-check .
 
   v-checks:
-    name: V ${{ matrix.group }}
+    name: CI Gate - ${{ matrix.group }}
     needs: v-static
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -63,9 +66,9 @@ jobs:
       matrix:
         include:
           - group: core and framework packages
-            packages: 'schema jsonschema llms llms/fake llms/cache llms/cache/inmemory llms/cache/sqlite llms/middleware callbacks chains agents prompts outputparser memory memory/sqlite memory/sqlhistory memory/mongodb memory/zep testing/llmtest util/alloydbutil util/cloudsqlutil'
+            packages: 'schema jsonschema structured llms llms/fake llms/cache llms/cache/inmemory llms/cache/sqlite llms/middleware callbacks chains agents prompts outputparser retrievers memory memory/sqlite memory/sqlhistory memory/mongodb memory/zep mcp/bridge a2a telemetry evals security testing/llmtest util/alloydbutil util/cloudsqlutil'
           - group: LLM providers
-            packages: 'llms/openai llms/llamafile llms/local llms/bedrock llms/anthropic llms/cohere llms/ernie llms/maritaca llms/mistral llms/huggingface llms/cloudflare llms/ollama llms/googleai llms/vertex llms/watsonx'
+            packages: 'llms/openai llms/llamafile llms/llamav llms/local llms/bedrock llms/anthropic llms/cohere llms/ernie llms/maritaca llms/mistral llms/huggingface llms/cloudflare llms/ollama llms/googleai llms/vertex llms/watsonx'
           - group: embedding providers
             packages: 'embeddings embeddings/openai embeddings/ollama embeddings/googleai embeddings/jina embeddings/mistral embeddings/voyageai embeddings/huggingface embeddings/bedrock'
           - group: vector stores
@@ -94,29 +97,37 @@ jobs:
 
       - name: Install under the V module path
         run: |
-          mkdir -p "$HOME/.vmodules/ulises_jeremias"
-          mv langchainv "$HOME/.vmodules/ulises_jeremias/langchainv"
+          mkdir -p "$HOME/.vmodules"
+          mv langchainv "$HOME/.vmodules/langchainv"
 
       - name: Test package group
         if: matrix.packages != ''
         env:
           PACKAGES: ${{ matrix.packages }}
         run: |
-          cd "$HOME/.vmodules/ulises_jeremias/langchainv"
+          cd "$HOME/.vmodules"
           for package in $PACKAGES; do
-            echo "::group::v test ./$package"
-            v test "./$package"
+            echo "::group::v test ./langchainv/$package"
+            v -no-parallel -cc gcc test "./langchainv/$package"
             echo "::endgroup::"
           done
 
       - name: Compile and run standalone examples
         if: matrix.group == 'standalone examples'
         run: |
-          cd "$HOME/.vmodules/ulises_jeremias/langchainv"
-          for example in examples/*/main.v docs/_includes/tutorials/*.v; do
+          cd "$HOME/.vmodules"
+          for example in langchainv/examples/*/main.v langchainv/docs/_includes/tutorials/*.v; do
             echo "::group::Compile and run $example"
             output="/tmp/langchainv-example-$(basename "$(dirname "$example")")"
-            v -o "$output" "$example"
+            v -no-parallel -cc gcc -o "$output" "$example"
             env -u LANGCHAINV_ALLOW_LIVE_EXAMPLES "$output"
             echo "::endgroup::"
           done
+
+  ci-gate:
+    name: CI Gate
+    needs: [v-static, v-checks]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: All CI Gate checks passed
+        run: echo "CI Gate green"

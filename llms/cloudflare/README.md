@@ -6,9 +6,9 @@ ID; models use names such as `@cf/meta/llama-3.1-8b-instruct`.
 
 ```v
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.llms.cloudflare
+import langchainv.llms
+import langchainv.schema
+import langchainv.llms.cloudflare
 
 mut ctx := context.background()
 client := cloudflare.new_default_client('your-api-token', '0123456789abcdef0123456789abcdef',

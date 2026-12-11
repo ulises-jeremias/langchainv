@@ -3,7 +3,7 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 // Chain executes a reusable operation over named inputs.
 pub interface Chain {

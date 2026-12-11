@@ -3,8 +3,8 @@ module callbacks
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.schema
 
 // SimpleHandler implements every hook without taking action. Embed it in a
 // custom handler to provide no-op behavior for events that are not needed.

@@ -44,10 +44,10 @@ chunk; this mock does not model provider chunk boundaries or tool dispatch.
 Use the mock to test application logic built against `llms.Model`. Test a
 provider adapter's request encoding and response parsing separately with its
 injectable fake HTTP transport. Keep tests that need real credentials or
-services opt-in; see the [model compliance helpers](https://github.com/ulises-jeremias/langchainv/blob/main/testing/llmtest/README.md)
-and [OpenAI adapter guide](https://github.com/ulises-jeremias/langchainv/blob/main/llms/openai/README.md).
+services opt-in; see the [model compliance helpers](https://github.com/vlang-science/langchainv/blob/main/testing/llmtest/README.md)
+and [OpenAI adapter guide](https://github.com/vlang-science/langchainv/blob/main/llms/openai/README.md).
 
 ## Next
 
 - Build prompt inputs with the [prompt template tutorial](../prompt-templates/).
-- Review the provider-neutral [model contract](https://github.com/ulises-jeremias/langchainv/blob/main/llms/llms.v).
+- Review the provider-neutral [model contract](https://github.com/vlang-science/langchainv/blob/main/llms/llms.v).

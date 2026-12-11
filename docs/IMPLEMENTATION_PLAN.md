@@ -3,8 +3,8 @@
 ## Objective
 
 Implement the public functionality exposed by `tmc/langchaingo` in idiomatic V,
-published as `ulises-jeremias/langchainv` and installable with
-`v install ulises-jeremias.langchainv`. The upstream source is the behavioral
+published as `vlang-science/langchainv` and installable with
+`v install https://github.com/vlang-science/langchainv`. The upstream source is the behavioral
 reference; this project will use an original V implementation and will not
 copy Go source. The parity matrix records every upstream package family and
 integration so completion can be audited.
@@ -29,7 +29,7 @@ integration so completion can be audited.
 7. Document V 0.5.x generic limitations and provide explicit free functions
    when methods cannot introduce type parameters.
 8. Keep the package import prefix consistent with VPM normalization:
-   `ulises_jeremias.langchainv`.
+   `langchainv`.
 
 ## Delivery phases and completion gates
 

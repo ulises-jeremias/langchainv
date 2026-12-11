@@ -38,7 +38,7 @@ streaming and non-streaming generation.
 module main
 
 import json2
-import ulises_jeremias.langchainv.llms
+import langchainv.llms
 
 fn main() {
 	schema_json := '{"type":"object","properties":{"answer":{"type":"string"}},"required":["answer"]}'

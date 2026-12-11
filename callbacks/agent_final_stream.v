@@ -3,6 +3,7 @@ module callbacks
 
 import context
 
+// default_final_keywords lists the default answer prefixes detected during streaming.
 pub const default_final_keywords = ['Final Answer:', 'Final:', 'AI:']
 const final_stream_buffer_capacity = 64
 const max_final_stream_chunk_bytes = 65536

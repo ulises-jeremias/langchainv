@@ -4,7 +4,7 @@ module chains
 import context
 import json2
 import strconv
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const default_map_rerank_input_key = 'input_documents'
 const default_map_rerank_document_variable = 'context'

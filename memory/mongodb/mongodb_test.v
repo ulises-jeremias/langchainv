@@ -2,7 +2,7 @@ module mongodb
 
 import context
 import json2
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 @[heap]
 struct FakeMongoState {

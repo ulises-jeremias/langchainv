@@ -1,7 +1,7 @@
 module exa
 
 import context
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 @[heap]
 struct ExaFixtureState {

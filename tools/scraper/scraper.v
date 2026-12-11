@@ -8,8 +8,8 @@ import net.html
 import net.urllib
 import strings
 import time
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.tools
+import langchainv.httputil
+import langchainv.tools
 
 const default_max_depth = 1
 const default_max_pages = 10

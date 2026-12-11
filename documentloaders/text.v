@@ -4,7 +4,7 @@ module documentloaders
 import context
 import json2
 import os
-import ulises_jeremias.langchainv.schema
+import langchainv.schema
 
 const default_max_text_bytes = i64(16 * 1024 * 1024)
 

@@ -45,8 +45,8 @@ and option support vary, so check that adapter's guide.
 
 In-memory history disappears when the process exits. Persistent history needs
 session ownership, retention, and data-protection decisions in the application.
-Review the [memory package guide](https://github.com/ulises-jeremias/langchainv/blob/main/memory/README.md)
-and the [chain guide](https://github.com/ulises-jeremias/langchainv/blob/main/chains/README.md)
+Review the [memory package guide](https://github.com/vlang-science/langchainv/blob/main/memory/README.md)
+and the [chain guide](https://github.com/vlang-science/langchainv/blob/main/chains/README.md)
 for constructor options and limits.
 
 ## Next

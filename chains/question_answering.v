@@ -1,8 +1,8 @@
 // Package chains provides prompt presets for question answering.
 module chains
 
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
+import langchainv.llms
+import langchainv.prompts
 
 const default_stuff_qa_template = "Use the following pieces of context to answer the question at the end. If you don't know the answer, just say that you don't know, don't try to make up an answer.\n\n{context}\n\nQuestion: {question}\nHelpful Answer:"
 const default_refine_qa_template = "The original question is as follows: {question}\nWe have provided an existing answer: {existing_answer}\nWe have the opportunity to refine the existing answer\n(only if needed) with some more context below.\n------------\n{context}\n------------\nGiven the new context, refine the original answer to better answer the question. \nIf the context isn't useful, return the original answer."

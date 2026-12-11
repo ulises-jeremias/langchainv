@@ -7,10 +7,10 @@ import net.http
 import os
 import sync
 import time
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 const default_base_url = 'https://us-south.ml.cloud.ibm.com'
 const default_iam_url = 'https://iam.cloud.ibm.com/identity/token'

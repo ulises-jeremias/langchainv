@@ -25,11 +25,11 @@ callbacks.
 ```v
 import context
 import os
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.middleware
-import ulises_jeremias.langchainv.llms.openai
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.llms
+import langchainv.llms.middleware
+import langchainv.llms.openai
+import langchainv.schema
 
 fn main() {
 	client := openai.new_default_client(os.getenv('OPENAI_API_KEY')) or { panic(err) }

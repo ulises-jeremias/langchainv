@@ -4,7 +4,7 @@ module ollama
 import context
 import json2
 import net.http
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 const max_model_name_bytes = 256
 

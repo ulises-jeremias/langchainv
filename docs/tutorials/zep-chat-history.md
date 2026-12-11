@@ -56,6 +56,6 @@ pass it to memory or chain components that accept the shared
 1 to 4,096. The adapter rejects an individual message or combined fact/summary
 context above 64 KiB, and rejects Zep responses above 4 MiB. Writes support
 human, assistant, and tool roles; system and generic messages fail explicitly.
-See the [package guide](https://github.com/ulises-jeremias/langchainv/blob/main/memory/zep/README.md)
+See the [package guide](https://github.com/vlang-science/langchainv/blob/main/memory/zep/README.md)
 for API details and `new_chat_message_history_with_client` for offline HTTP
 fixtures.

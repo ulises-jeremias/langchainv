@@ -60,7 +60,7 @@ Do not run live provider calls or incur API charges in routine validation.
 - If a gap has no issue, open one with the feature request template. Include the affected package, expected behavior, upstream reference and smallest useful scope.
 - Ask questions in the issue before expanding its scope. Keep a pull request focused on one issue and link it in the PR description.
 
-For a first contribution, see the open [`good first issue` list](https://github.com/ulises-jeremias/langchainv/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+For a first contribution, see the open [`good first issue` list](https://github.com/vlang-science/langchainv/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Pull requests
 
@@ -70,6 +70,8 @@ For a first contribution, see the open [`good first issue` list](https://github.
   parity ledger updates together.
 - Request human review before merge. A local compile or partial check does not
   establish full upstream parity.
-- Link the issue being addressed and report the exact validation commands and
-  outcomes. CI runs the complete package matrix and compiles the Markdown
-  examples in the tutorials.
+- Link the issue being addressed (`Closes #N`, `Fixes #N`, `Resolves #N`, or
+  `Refs #N`) in the PR description for DangerJS, and report exact validation
+  commands (`bash bin/test`, `python3 scripts/audit_public_docs.py --summary`,
+  `python3 scripts/check_ci_coverage.py`). CI runs the complete package matrix
+  and compiles the Markdown examples in the tutorials.

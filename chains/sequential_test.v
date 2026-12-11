@@ -2,8 +2,8 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.prompts
+import langchainv.llms
+import langchainv.prompts
 
 struct SequentialEchoModel {}
 

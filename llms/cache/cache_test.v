@@ -1,10 +1,10 @@
 module cache
 
 import context
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.fake
-import ulises_jeremias.langchainv.llms.cache.inmemory
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.fake
+import langchainv.llms.cache.inmemory
+import langchainv.schema
 
 fn test_cache_reuses_model_response_for_same_request() {
 	model := fake.new_fake_llm(['first', 'second'])

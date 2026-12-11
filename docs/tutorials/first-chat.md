@@ -17,7 +17,7 @@ use the [offline model tutorial](../offline-model-tests/) instead.
 Install LangChainV with VPM if it is not already available:
 
 ```sh
-v install ulises-jeremias.langchainv
+v install https://github.com/vlang-science/langchainv
 ```
 
 Provide an OpenAI API key through your shell, IDE, or secret manager as the
@@ -31,9 +31,9 @@ Save this as `first_chat.v`:
 ```v
 import context
 import os
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.llms.openai
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.llms.openai
+import langchainv.schema
 
 fn main() {
 	api_key := os.getenv('OPENAI_API_KEY').trim_space()
@@ -80,5 +80,5 @@ including the provider's raw error body.
   [model callbacks tutorial](../model-callbacks/).
 - Compare provider requirements in the [integration catalog](../../providers/)
   before switching adapters.
-- Read the [OpenAI adapter guide](https://github.com/ulises-jeremias/langchainv/blob/main/llms/openai/README.md)
+- Read the [OpenAI adapter guide](https://github.com/vlang-science/langchainv/blob/main/llms/openai/README.md)
   for supported options and known limitations.

@@ -2,7 +2,7 @@ module voyageai
 
 import context
 import net.http
-import ulises_jeremias.langchainv.httputil
+import langchainv.httputil
 
 @[heap]
 struct OptionsFakeState {

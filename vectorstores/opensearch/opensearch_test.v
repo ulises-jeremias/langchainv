@@ -4,9 +4,9 @@ import context
 import encoding.base64
 import json2
 import net.http
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.httputil
+import langchainv.schema
+import langchainv.vectorstores
 
 struct OpenSearchFixtureEmbedder {}
 

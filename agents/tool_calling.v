@@ -2,30 +2,36 @@ module agents
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.tools
+import langchainv.jsonschema
+import langchainv.llms
+import langchainv.schema
+import langchainv.security
+import langchainv.tools
 
 // ToolCallingAgent turns model tool-call responses into executor actions.
 pub struct ToolCallingAgent {
 pub:
-	model          llms.Model
-	agent_tools    []tools.Tool
-	keys           []string
-	result_key     string
-	instructions   string
-	extra_messages []schema.Message
-	call_options   llms.CallOptions
+	model                  llms.Model
+	agent_tools            []tools.Tool
+	keys                   []string
+	result_key             string
+	instructions           string
+	extra_messages         []schema.Message
+	call_options           llms.CallOptions
+	strict_tool_validation bool
+	tool_policy            ?security.ToolCallPolicy
 }
 
 // ToolCallingAgentOptions configures prompts, inputs, output, and model options.
 pub struct ToolCallingAgentOptions {
 pub:
-	input_keys     []string
-	output_key     string = 'output'
-	system_prompt  string
-	extra_messages []schema.Message
-	call_options   llms.CallOptions
+	input_keys             []string
+	output_key             string = 'output'
+	system_prompt          string
+	extra_messages         []schema.Message
+	call_options           llms.CallOptions
+	strict_tool_validation bool
+	tool_policy            ?security.ToolCallPolicy
 }
 
 // new_tool_calling_agent validates and constructs a provider-neutral tool agent.
@@ -52,13 +58,15 @@ pub fn new_tool_calling_agent(model llms.Model, agent_tools []tools.Tool, option
 		seen_tools[name.to_lower()] = true
 	}
 	return ToolCallingAgent{
-		model:          model
-		agent_tools:    agent_tools.clone()
-		keys:           options.input_keys.clone()
-		result_key:     options.output_key.trim_space()
-		instructions:   options.system_prompt
-		extra_messages: options.extra_messages.clone()
-		call_options:   options.call_options
+		model:                  model
+		agent_tools:            agent_tools.clone()
+		keys:                   options.input_keys.clone()
+		result_key:             options.output_key.trim_space()
+		instructions:           options.system_prompt
+		extra_messages:         options.extra_messages.clone()
+		call_options:           options.call_options
+		strict_tool_validation: options.strict_tool_validation
+		tool_policy:            options.tool_policy
 	}
 }
 
@@ -140,6 +148,11 @@ pub fn (agent ToolCallingAgent) plan(mut ctx context.Context, steps []schema.Age
 		return error('tool-calling model returned no choices')
 	}
 	choice := response.choices[0]
+	mut specs_by_name := map[string]tools.ToolSpec{}
+	for tool in agent.agent_tools {
+		spec := tool.spec()
+		specs_by_name[spec.name.to_lower()] = spec
+	}
 	if choice.tool_calls.len > 0 {
 		mut actions := []schema.AgentAction{cap: choice.tool_calls.len}
 		group := 'agent-round-${steps.len}'
@@ -147,9 +160,18 @@ pub fn (agent ToolCallingAgent) plan(mut ctx context.Context, steps []schema.Age
 			if call.function_call.name.trim_space() == '' {
 				return error('model returned a tool call without a function name')
 			}
+			normalized_args := normalize_function_input(call.function_call.arguments)
+			if agent.strict_tool_validation {
+				if spec := specs_by_name[call.function_call.name.trim_space().to_lower()] {
+					validate_tool_call_arguments(spec, call.function_call.arguments)!
+				}
+			}
+			if policy := agent.tool_policy {
+				security.sanitize_tool_call(call.function_call.name, normalized_args, policy)!
+			}
 			actions << schema.AgentAction{
 				tool:            call.function_call.name
-				tool_input:      normalize_function_input(call.function_call.arguments)
+				tool_input:      normalized_args
 				log:             choice.content
 				tool_id:         call.id
 				tool_call_group: group
@@ -163,10 +185,19 @@ pub fn (agent ToolCallingAgent) plan(mut ctx context.Context, steps []schema.Age
 		if function_call.name.trim_space() == '' {
 			return error('model returned a function call without a function name')
 		}
+		normalized_args := normalize_function_input(function_call.arguments)
+		if agent.strict_tool_validation {
+			if spec := specs_by_name[function_call.name.trim_space().to_lower()] {
+				validate_tool_call_arguments(spec, function_call.arguments)!
+			}
+		}
+		if policy := agent.tool_policy {
+			security.sanitize_tool_call(function_call.name, normalized_args, policy)!
+		}
 		return PlanResult{
 			actions: [schema.AgentAction{
 				tool:            function_call.name
-				tool_input:      normalize_function_input(function_call.arguments)
+				tool_input:      normalized_args
 				log:             choice.content
 				tool_call_group: 'agent-round-${steps.len}'
 			}]
@@ -178,6 +209,73 @@ pub fn (agent ToolCallingAgent) plan(mut ctx context.Context, steps []schema.Age
 		finish: schema.AgentFinish{
 			return_values: return_values
 		}
+	}
+}
+
+// validate_tool_call_arguments enforces JSON decoding and JSON-Schema constraints
+// declared in ToolSpec.parameters when strict_tool_validation is enabled.
+pub fn validate_tool_call_arguments(spec tools.ToolSpec, raw_args string) ! {
+	decoded_args := json2.decode[json2.Any](raw_args, json2.DecoderOptions{}) or {
+		return error('tool `${spec.name}` arguments must be valid JSON: ${err.msg()}')
+	}
+	params_map := spec.parameters.as_map()
+	if params_map.len == 0 {
+		return
+	}
+	def := definition_from_json_any(spec.parameters)!
+	def.validate_instance(decoded_args) or {
+		return error('tool `${spec.name}` argument schema validation failed: ${err.msg()}')
+	}
+}
+
+fn definition_from_json_any(raw json2.Any) !jsonschema.Definition {
+	obj := raw.as_map()
+	mut type_val := ?jsonschema.DataType(none)
+	if t := obj['type'] {
+		if t is string {
+			type_val = match t {
+				'object' { jsonschema.DataType.object }
+				'number' { jsonschema.DataType.number }
+				'integer' { jsonschema.DataType.integer }
+				'string' { jsonschema.DataType.string }
+				'array' { jsonschema.DataType.array }
+				'null' { jsonschema.DataType.null_value }
+				'boolean' { jsonschema.DataType.boolean }
+				else { return error('unsupported JSON Schema type `${t}`') }
+			}
+		}
+	}
+	mut required := []string{}
+	if req_val := obj['required'] {
+		for item in req_val.as_array() {
+			required << item.str()
+		}
+	}
+	mut props := map[string]jsonschema.Definition{}
+	if props_val := obj['properties'] {
+		for key, val in props_val.as_map() {
+			props[key] = definition_from_json_any(val)!
+		}
+	}
+	mut enum_vals := []string{}
+	if enum_raw := obj['enum'] {
+		for item in enum_raw.as_array() {
+			enum_vals << item.str()
+		}
+	}
+	mut additional := ?bool(none)
+	if add_val := obj['additionalProperties'] {
+		if add_val is bool {
+			additional = add_val
+		}
+	}
+	return jsonschema.Definition{
+		type_:                 type_val
+		description:           (obj['description'] or { json2.Any('') }).str()
+		required:              required
+		properties:            props
+		enum_values:           enum_vals
+		additional_properties: additional
 	}
 }
 

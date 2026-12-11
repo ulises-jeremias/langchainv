@@ -3,10 +3,10 @@ module cohere
 
 import context
 import json2
-import ulises_jeremias.langchainv.callbacks
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.schema
+import langchainv.callbacks
+import langchainv.httputil
+import langchainv.llms
+import langchainv.schema
 
 const default_base_url = 'https://api.cohere.com/v2'
 const default_model = 'command-a-plus-05-2026'

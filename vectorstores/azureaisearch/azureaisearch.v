@@ -6,10 +6,10 @@ import json2
 import math
 import net.http
 import rand
-import ulises_jeremias.langchainv.embeddings
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.schema
-import ulises_jeremias.langchainv.vectorstores
+import langchainv.embeddings
+import langchainv.httputil
+import langchainv.schema
+import langchainv.vectorstores
 
 const api_version = '2026-04-01'
 const max_documents_per_write = 64

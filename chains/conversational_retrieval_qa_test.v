@@ -2,10 +2,10 @@ module chains
 
 import context
 import json2
-import ulises_jeremias.langchainv.llms
-import ulises_jeremias.langchainv.memory as chat_memory
-import ulises_jeremias.langchainv.prompts
-import ulises_jeremias.langchainv.schema
+import langchainv.llms
+import langchainv.memory as chat_memory
+import langchainv.prompts
+import langchainv.schema
 
 struct ConversationalRetrieverState {
 mut:

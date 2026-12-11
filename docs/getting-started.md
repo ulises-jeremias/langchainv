@@ -14,13 +14,13 @@ permalink: /getting-started/
 ## Install the module
 
 ```sh
-v install ulises-jeremias.langchainv
+v install https://github.com/vlang-science/langchainv
 ```
 
 V imports the module using underscores:
 
 ```v
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 ```
 
 ## Run your first example
@@ -28,7 +28,7 @@ import ulises_jeremias.langchainv.textsplitter
 Clone the repository, then compile and run the offline text-splitting example:
 
 ```sh
-git clone https://github.com/ulises-jeremias/langchainv.git
+git clone https://github.com/vlang-science/langchainv.git
 cd langchainv
 v run examples/text_splitter/main.v
 ```
@@ -44,7 +44,7 @@ and may incur provider charges.
 ```v
 module main
 
-import ulises_jeremias.langchainv.textsplitter
+import langchainv.textsplitter
 
 fn main() {
 	text := 'First paragraph.\n\nSecond paragraph with more detail.'
@@ -62,5 +62,5 @@ fn main() {
 
 - [Tutorials](../tutorials/) for the learning sequence and component recipes.
 - [Component map](../components/) to select a package.
-- [Text splitter reference](https://github.com/ulises-jeremias/langchainv/blob/main/textsplitter/README.md) for limits, tokenizer injection and Markdown behavior.
-- [Safe development and CI](https://github.com/ulises-jeremias/langchainv/blob/main/CONTRIBUTING.md) for validation rules. V commands in this workstation should use the repository's safe-command instructions; hosted CI runs V directly with bounded parallelism.
+- [Text splitter reference](https://github.com/vlang-science/langchainv/blob/main/textsplitter/README.md) for limits, tokenizer injection and Markdown behavior.
+- [Safe development and CI](https://github.com/vlang-science/langchainv/blob/main/CONTRIBUTING.md) for validation rules. V commands in this workstation should use the repository's safe-command instructions; hosted CI runs V directly with bounded parallelism.

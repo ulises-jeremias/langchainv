@@ -3,8 +3,8 @@ module zapier
 
 import context
 import json2
-import ulises_jeremias.langchainv.httputil
-import ulises_jeremias.langchainv.tools
+import langchainv.httputil
+import langchainv.tools
 
 const default_zapier_mcp_endpoint = 'https://mcp.zapier.com/api/v1/connect'
 const mcp_protocol_version = '2025-03-26'
