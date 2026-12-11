@@ -14,7 +14,7 @@ name.
 
 | Area | Packages | Purpose |
 |---|---|---|
-| Contracts and schemas | [`schema`](https://github.com/vlang-science/langchainv/blob/main/schema/README.md), [`jsonschema`](https://github.com/vlang-science/langchainv/blob/main/jsonschema/README.md), [`structured`](https://github.com/vlang-science/langchainv/blob/main/structured/README.md) | Shared documents/messages, bounded JSON schema validation, and retry/repair structured outputs. |
+| Contracts and schemas | [`schema`](https://github.com/vlang-science/langchainv/tree/main/schema), [`jsonschema`](https://github.com/vlang-science/langchainv/blob/main/jsonschema/README.md), [`structured`](https://github.com/vlang-science/langchainv/blob/main/structured/README.md) | Shared documents/messages, bounded JSON schema validation, and retry/repair structured outputs. |
 | Model calls | [`llms`](https://github.com/vlang-science/langchainv/blob/main/llms/README.md) and provider guides | Common model contracts, SSE/NDJSON streaming backpressure, and isolated provider + `llama.v` adapters. |
 | Embeddings | [`embeddings`](https://github.com/vlang-science/langchainv/tree/main/embeddings) and provider guides | Vectorization, batching, and vector math. |
 | Prompts and parsing | [`prompts`](https://github.com/vlang-science/langchainv/blob/main/prompts/README.md), [`outputparser`](https://github.com/vlang-science/langchainv/blob/main/outputparser/README.md) | Prompt construction and typed response parsing. |
