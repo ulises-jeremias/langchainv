@@ -172,4 +172,5 @@ uses conventional commit prefixes in its history.
 
 First tracked state of the module: framework packages for chains, agents,
 prompts, output parsing, memory, document loaders, text splitting, tools,
-and vector stores, with 15 chat providers, 7 embedding providers, and its vector store adapters, all tested offline with fake transports.
+and vector stores, with 15 chat providers, 7 embedding providers, and its vector store
+adapters, all tested offline with fake transports.

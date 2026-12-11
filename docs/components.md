@@ -6,9 +6,11 @@ permalink: /components/
 
 # Component map
 
-Use this map to find the package guide. Package READMEs describe constructors, supported options, resource limits, and known gaps.
+Use this map to find the package guide. Package READMEs describe constructors, supported
+options, resource limits, and known gaps.
 
-Browse the [provider and backend catalog](../providers/) to find adapter guides by integration name.
+Browse the [provider and backend catalog](../providers/) to find adapter guides by integration
+name.
 
 | Area | Packages | Purpose |
 |---|---|---|

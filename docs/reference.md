@@ -6,7 +6,8 @@ permalink: /reference/
 
 # API and compatibility reference
 
-LangChainV's API is documented at the package boundary in each README and V source comments. Browse the [component map](../components/) for package guides.
+LangChainV's API is documented at the package boundary in each README and V source comments.
+Browse the [component map](../components/) for package guides.
 
 Browse the [generated API reference](../api/) for public symbols, module
 navigation, and symbol search. Pages builds regenerate it from the same pinned

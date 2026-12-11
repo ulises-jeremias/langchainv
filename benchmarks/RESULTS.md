@@ -1,6 +1,8 @@
 # LangChainV Benchmark Results (`v0.2.0`)
 
-**Environment:** AMD Ryzen 9 5900X (`x86_64`, single-core pinned via `taskset -c 0`), `V 0.5.3` (`60dc762`), `gcc 16.2.1`, `-prod -cflags -fno-lto`, warm-up outside timing loops, 100% offline deterministic workloads.
+**Environment:** AMD Ryzen 9 5900X (`x86_64`, single-core pinned via `taskset -c 0`), `V 0.5.3`
+(`60dc762`), `gcc 16.2.1`, `-prod -cflags -fno-lto`, warm-up outside timing loops, 100% offline
+deterministic workloads.
 
 | Benchmark | Workload | Elapsed (ms) | Throughput |
 |---|---|---|---|

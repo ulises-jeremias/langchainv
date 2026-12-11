@@ -12,7 +12,8 @@ refreshing it before expiry. Use `Options.endpoint` to select the regional
 Vertex endpoint when needed; it must use HTTPS. Tests inject a fake transport
 and make no Google Cloud requests.
 
-Requests use the REST `projects/{project}/locations/{location}/publishers/google/models/{model}:generateContent`
+Requests use the REST
+`projects/{project}/locations/{location}/publishers/google/models/{model}:generateContent`
 resource path. Model availability and supported generation features depend on
 the selected Vertex endpoint/model. Streaming requires a streaming-capable
 injected transport. `count_tokens` implements the shared `llms.TokenCounter`

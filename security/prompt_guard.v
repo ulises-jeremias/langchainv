@@ -315,7 +315,7 @@ fn sanitize_json_value(val json2.Any, parent_key string, is_path_key bool, lower
 			for item in val {
 				match item {
 					string {
-						if is_path_key || policy.allowed_path_prefixes.len > 0 {
+						if is_path_key {
 							check_path_safety(item, policy.allowed_path_prefixes)!
 						}
 					}

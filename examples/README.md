@@ -1,6 +1,7 @@
 # Examples
 
-Examples are standalone V programs. CI compiles and runs every example with the pinned V compiler. Examples marked offline do not require credentials or external services.
+Examples are standalone V programs. CI compiles and runs every example with the pinned V
+compiler. Examples marked offline do not require credentials or external services.
 
 | Example | What it demonstrates | Runtime requirements |
 |---|---|---|
@@ -84,4 +85,8 @@ v run examples/zep_history/main.v
 The example only reads by default. Set `LANGCHAINV_ZEP_APPEND_MESSAGE=1` as a
 second explicit opt-in to append its sample message to that session.
 
-Every `examples/*/main.v` must complete offline without credentials. CI compiles and runs these programs after removing `LANGCHAINV_ALLOW_LIVE_EXAMPLES`. A live provider demo must require `LANGCHAINV_ALLOW_LIVE_EXAMPLES=1` and valid credentials before sending a request. Document required environment variables, external services, expected cost, and network behavior. CI must never set the opt-in.
+Every `examples/*/main.v` must complete offline without credentials. CI compiles and runs these
+programs after removing `LANGCHAINV_ALLOW_LIVE_EXAMPLES`. A live provider demo must require
+`LANGCHAINV_ALLOW_LIVE_EXAMPLES=1` and valid credentials before sending a request. Document
+required environment variables, external services, expected cost, and network behavior. CI must
+never set the opt-in.

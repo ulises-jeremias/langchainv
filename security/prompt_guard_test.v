@@ -91,7 +91,7 @@ fn test_sanitize_tool_call_blocks_nested_array_and_mixed_case_traversal() {
 		assert failed, 'expected traversal/policy bypass to be blocked for ${bad_args}'
 	}
 
-	ok := sanitize_tool_call('read_doc', '{"options":{"Path":"/workspace/docs/a.md"},"paths":["/workspace/docs/b.md"]}',
+	ok := sanitize_tool_call('read_doc', '{"options":{"Path":"/workspace/docs/a.md"},"paths":["/workspace/docs/b.md"],"tags":["alpha","beta"]}',
 		policy) or { panic(err) }
 	assert ok.tool_name == 'read_doc'
 }

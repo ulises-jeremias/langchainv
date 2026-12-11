@@ -6,7 +6,9 @@ permalink: /tutorials/prompt-templates/
 
 # Build prompts from templates
 
-String templates make required model inputs explicit. `input_variables()` validates and lists placeholders, while `format()` returns an error if a value is missing or the template is malformed.
+String templates make required model inputs explicit. `input_variables()` validates and lists
+placeholders, while `format()` returns an error if a value is missing or the template is
+malformed.
 
 ## Complete offline example
 
@@ -38,7 +40,8 @@ Run it from the repository root:
 v run examples/prompts/main.v
 ```
 
-This example formats text only. It does not call a model or require an API key. CI compiles every standalone example with the repository's pinned V compiler.
+This example formats text only. It does not call a model or require an API key. CI compiles
+every standalone example with the repository's pinned V compiler.
 
 ## Chat prompts
 

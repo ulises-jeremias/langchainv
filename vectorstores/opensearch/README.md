@@ -29,7 +29,8 @@ Returned vectors are validated for shape, finite values, and size. Remote
 endpoints must use HTTPS; HTTP is allowed for loopback development instances.
 
 Index creation is separate from `new_store`, so constructing an adapter does
-not change the cluster. See the [OpenSearch setup tutorial](../../docs/tutorials/opensearch-vector-search.md)
+not change the cluster. See the
+[OpenSearch setup tutorial](../../docs/tutorials/opensearch-vector-search.md)
 for the provisioning sequence.
 
 The adapter uses the Bulk API with `refresh=true`, then checks every operation

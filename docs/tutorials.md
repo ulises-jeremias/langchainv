@@ -12,26 +12,41 @@ Work through these recipes in order. Each section links to the package guide tha
 
 1. Start with the runnable [text splitter example](https://github.com/vlang-science/langchainv/blob/main/examples/text_splitter/main.v) and learn [recursive and Markdown chunking](https://github.com/vlang-science/langchainv/blob/main/textsplitter/README.md).
 2. Follow the [prompt templates tutorial](prompt-templates/), then parse responses with [output parsers](https://github.com/vlang-science/langchainv/blob/main/outputparser/README.md).
-3. Run the [mock model tutorial](offline-model-tests/) to test model-dependent code without a provider.
-4. Make one [live chat request](first-chat/) with an explicit provider adapter after reviewing key handling and provider costs.
+3. Run the [mock model tutorial](offline-model-tests/) to test model-dependent code without a
+   provider.
+4. Make one [live chat request](first-chat/) with an explicit provider adapter after reviewing
+   key handling and provider costs.
 5. Add [model lifecycle callbacks](model-callbacks/) through a provider-neutral middleware wrapper.
 6. Review the [embedding guides](https://github.com/vlang-science/langchainv/tree/main/embeddings) and [vector store adapters](https://github.com/vlang-science/langchainv/tree/main/vectorstores) before choosing a retrieval backend.
 7. Run the [offline retrieval QA tutorial](retrieval-qa/) before configuring a remote vector store.
-8. Try [retrieval QA with Azure AI Search](azure-ai-search-retrieval/) after reviewing its live-service costs and credentials.
+8. Try [retrieval QA with Azure AI Search](azure-ai-search-retrieval/) after reviewing its
+   live-service costs and credentials.
 9. Compose model operations with [chains](https://github.com/vlang-science/langchainv/blob/main/chains/README.md), add [memory](https://github.com/vlang-science/langchainv/blob/main/memory/README.md), and expose selected [tools](https://github.com/vlang-science/langchainv/tree/main/tools).
-10. Try [bounded concurrent document mapping](concurrent-document-mapping/) with an offline completion model before raising concurrency on a live provider.
-11. Run the [offline conversation memory tutorial](conversation-memory/) to see how a chain carries history between turns.
+10. Try [bounded concurrent document mapping](concurrent-document-mapping/) with an offline
+    completion model before raising concurrency on a live provider.
+11. Run the [offline conversation memory tutorial](conversation-memory/) to see how a chain
+    carries history between turns.
 12. Run the [offline tool-calling tutorial](tool-calling-agent/) before connecting live services.
-13. Initialize a [conversational ReAct agent with memory](conversational-agent-memory/) and inspect how `chains.call` moves prior turns through the executor.
+13. Initialize a [conversational ReAct agent with memory](conversational-agent-memory/) and
+    inspect how `chains.call` moves prior turns through the executor.
 14. Review the [production guide](../production/), [security policy](https://github.com/vlang-science/langchainv/blob/main/SECURITY.md), [contribution and validation](https://github.com/vlang-science/langchainv/blob/main/CONTRIBUTING.md), and [parity ledger](../reference/) before deployment.
-15. [Return stored vectors](returning-vectors/) when you need the original embeddings for inspection or downstream calculations.
-16. Persist bounded remote conversation history with the [Zep chat history tutorial](zep-chat-history/); the example reads by default and requires a second opt-in before writing.
-17. Connect an existing Dolt database with [Dolt vector search](dolt-vector-search/) after reviewing the explicit index-build cost and approximate-recall behavior.
-18. Query a [SQL database](sql-database/) with SQLite fixtures and parameterized values before connecting an agent or application to a persistent database.
-19. Set up a Redis Stack HASH vector index with the [Redis vector search guide](redis-vector-search/) before binding the adapter to it.
-20. Provision a cosine k-NN mapping with the [OpenSearch vector search guide](opensearch-vector-search/) before indexing documents.
-21. Provision a MariaDB vector table and separately schedule its cosine index build with the [MariaDB vector search guide](mariadb-vector-search/).
-22. Set up a dimensioned PostgreSQL vector table and schedule its cosine HNSW index with the [pgvector tutorial](pgvector-vector-search/).
+15. [Return stored vectors](returning-vectors/) when you need the original embeddings for
+    inspection or downstream calculations.
+16. Persist bounded remote conversation history with the
+    [Zep chat history tutorial](zep-chat-history/); the example reads by default and requires a
+    second opt-in before writing.
+17. Connect an existing Dolt database with [Dolt vector search](dolt-vector-search/) after
+    reviewing the explicit index-build cost and approximate-recall behavior.
+18. Query a [SQL database](sql-database/) with SQLite fixtures and parameterized values before
+    connecting an agent or application to a persistent database.
+19. Set up a Redis Stack HASH vector index with the
+    [Redis vector search guide](redis-vector-search/) before binding the adapter to it.
+20. Provision a cosine k-NN mapping with the
+    [OpenSearch vector search guide](opensearch-vector-search/) before indexing documents.
+21. Provision a MariaDB vector table and separately schedule its cosine index build with the
+    [MariaDB vector search guide](mariadb-vector-search/).
+22. Set up a dimensioned PostgreSQL vector table and schedule its cosine HNSW index with the
+    [pgvector tutorial](pgvector-vector-search/).
 
 ## Recipes by task
 

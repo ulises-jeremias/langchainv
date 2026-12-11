@@ -47,4 +47,5 @@ Embedding-only applications can use `new_default_embedding_client` without
 configuring a chat model, or select a custom embedding model with
 `new_embedding_client`.
 
-Set `Options.callbacks` to receive one generate-content start event before each request and then either an end event with the response or an error event.
+Set `Options.callbacks` to receive one generate-content start event before each request and
+then either an end event with the response or an error event.

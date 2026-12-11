@@ -41,5 +41,6 @@ removed. `close` prevents future calls but does not own or close an injected
 HTTP client.
 
 For offline tests, inject an `httputil.HTTPClient` with
-`new_chat_message_history_with_client`. The [runnable walkthrough](../../docs/tutorials/zep-chat-history.md)
+`new_chat_message_history_with_client`. The
+[runnable walkthrough](../../docs/tutorials/zep-chat-history.md)
 reads a session by default and requires a second opt-in before appending data.

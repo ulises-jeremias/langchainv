@@ -111,7 +111,8 @@ configurable model/base URL/output dimension, response-index restoration,
 vector validation, and injected transport. Jina — partial: bounded
 JSON float requests, configurable model/base URL, task, dimensions, and
 late-chunking options, response-order restoration, and injected HTTP
-transport; asynchronous batches remain outstanding. VoyageAI — partial: bounded JSON float requests, configurable
+transport; asynchronous batches remain outstanding. VoyageAI — partial: bounded JSON float
+requests, configurable
 model/base URL, query/document input modes, output dimensions, truncation
 control, and injected HTTP transport. Ollama — partial: batched
 `/api/embed`, configurable model/base URL, input and response limits, vector
@@ -134,7 +135,9 @@ wrapping training layers or downloading weights during ordinary checks.
 ## Vector stores
 
 Dedicated AlloyDB and Cloud SQL adapters, Bedrock Knowledge Bases, and MongoDB
-vector search is implemented in `vectorstores/mongodb` over an injected collection interface with a bounded in-process cosine scan (not Atlas $vectorSearch). The generic pgvector adapter can
+vector search is implemented in `vectorstores/mongodb` over an injected collection interface
+with a bounded in-process cosine scan (not Atlas $vectorSearch). The generic pgvector adapter
+can
 connect to Cloud SQL for PostgreSQL or AlloyDB when the application supplies a
 compatible PostgreSQL engine and matching `vector` schema; it does not provide
 Cloud-specific connection/authentication, embedding, indexing, or query APIs.
@@ -143,14 +146,16 @@ injected MySQL-compatible engine, scalar JSON metadata equality, collection
 namespaces, squared-Euclidean score mapping, and opt-in vector return. Its
 non-destructive table initializer and separately invoked approximate JSON
 vector-index creation do not migrate existing schemas; Dolt's vector index is
-version-dependent and may trade recall for speed. MariaDB is partial: bounded parameterized inserts through
+version-dependent and may trade recall for speed. MariaDB is partial: bounded parameterized
+inserts through
 `VEC_FromText`, cosine search through `VEC_DISTANCE_COSINE`, parameterized ID
 deletion, namespace and scalar JSON equality filters, injected embeddings/SQL
 engine, optional validated vector return through `VEC_ToText`, and bounded
 payloads against MariaDB 11.7.1+ vector tables; explicit non-destructive table
 initialization and a separately invoked, idempotent cosine vector-index build
 are supported. Schema migration, index replacement, non-scalar or advanced
-filters, and alternate distance strategies remain outstanding. Azure AI Search is partial: bounded document upload,
+filters, and alternate distance strategies remain outstanding. Azure AI Search is partial:
+bounded document upload,
 vector search and key deletion against an existing index, with injected
 embeddings/HTTP transport, API-key authentication, namespace filtering and
 indexing-result validation. It requires configured key/content/vector/metadata/
@@ -179,19 +184,22 @@ Pinecone — partial: HTTPS upsert/query/delete against
 provisioned index hosts, API-key auth, namespaces, metadata filters with equality,
 comparison, membership, existence, and bounded $and/$or operator objects,
 injected embeddings/transport, and bounded requests; index management,
-sparse/hybrid vectors, and integrated text inference remain outstanding; `SearchOptions.include_vectors` returns validated values
+sparse/hybrid vectors, and integrated text inference remain outstanding;
+`SearchOptions.include_vectors` returns validated values
 when requested.
 Milvus — partial: REST v2 insert/search/delete against an existing collection,
 bearer-token auth, scalar metadata equality filters, namespaces, COSINE/IP/L2
 metric selection, injected embeddings/transport, and bounded requests; schema
 management, collection administration, advanced filters remain outstanding; minimum-score
-filtering applies to every metric, as a maximum-distance threshold for L2; `SearchOptions.include_vectors` returns
+filtering applies to every metric, as a maximum-distance threshold for L2;
+`SearchOptions.include_vectors` returns
 validated vectors when requested.
 OpenSearch — partial: bulk index/search/delete against an existing k-NN index,
 API-key or basic authentication, metadata filters with term, terms, range,
 exists, and bounded logical operator objects, namespaces, cosine scores,
 injected embeddings/transport, and bounded requests; index
-replacement/migration and alternate metrics remain outstanding; `SearchOptions.include_vectors` returns validated vectors when
+replacement/migration and alternate metrics remain outstanding; `SearchOptions.include_vectors`
+returns validated vectors when
 requested. Explicit initialization creates a cosine k-NN mapping but does not
 manage, replace, or migrate existing indexes.
 pgvector — partial: parameterized insert/search/delete against an existing
@@ -212,12 +220,23 @@ syntax remain outstanding;
 Weaviate — partial: batch object upsert and delete against a provisioned class,
 GraphQL near-vector and metadata searches, namespaces, scalar equality filters,
 certainty thresholds, injected embeddings/transport, and bounded requests;
-class/schema management remains outstanding; filters support equality, comparison, ContainsAny membership, IsNull existence, and bounded $and/$or operator objects;
+class/schema management remains outstanding; filters support equality, comparison, ContainsAny
+membership, IsNull existence, and bounded $and/$or operator objects;
 `SearchOptions.include_vectors` returns validated vectors when requested.
 
 ## Document loaders and tools
 
-- PDF loading extracts one document per page with page metadata and bounded splitting through Poppler `pdftotext`; input/output/page-count limits, timeout, cancellation, and recursive-directory integration are covered. Encrypted PDFs requiring passwords remain unsupported by `PDFLoader` because the CLI exposes passwords in process arguments. The package README documents a manual qpdf pipeline that reads the password through stdin and streams decrypted PDF bytes to Poppler, without creating an intermediate decrypted file; it does not provide loader metadata and requires qpdf in addition to Poppler. CI installs `poppler-utils`; consumers need `pdftotext` on `PATH` or may configure its executable path. AssemblyAI provides bounded HTTPS URL submission and status polling with injectable HTTP and offline tests. HTML uses V's standard-library parser; full browser-style parsing and network fetching are outside its scope.
+- PDF loading extracts one document per page with page metadata and bounded splitting through
+  Poppler `pdftotext`; input/output/page-count limits, timeout, cancellation, and
+  recursive-directory integration are covered. Encrypted PDFs requiring passwords remain
+  unsupported by `PDFLoader` because the CLI exposes passwords in process arguments. The
+  package README documents a manual qpdf pipeline that reads the password through stdin and
+  streams decrypted PDF bytes to Poppler, without creating an intermediate decrypted file; it
+  does not provide loader metadata and requires qpdf in addition to Poppler. CI installs
+  `poppler-utils`; consumers need `pdftotext` on `PATH` or may configure its executable path.
+  AssemblyAI provides bounded HTTPS URL submission and status polling with injectable HTTP and
+  offline tests. HTML uses V's standard-library parser; full browser-style parsing and network
+  fetching are outside its scope.
 - SQLDatabase exposes SQLite by default and PostgreSQL/MySQL through V's
   compile-time database drivers; test environments verify the SQLite backend
   with in-memory fixtures. Zapier's retired NLA API is replaced by the current
