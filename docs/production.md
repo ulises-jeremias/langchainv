@@ -1,13 +1,7 @@
----
-layout: default
-title: Production guide
-permalink: /production/
----
-
 # Production guide
 
 LangChainV provides bounded adapters and composable primitives, but a package
-marked `partial` in the [parity ledger]({{ '/reference/' | relative_url }}) has
+marked `partial` in the [parity ledger](reference.md) has
 known gaps. Treat each adapter's README as its capability contract, then use
 this guide to review the application boundaries around it. A green test suite
 does not replace workload testing against the database, model, or service you
@@ -100,9 +94,9 @@ Before release:
 
 1. Run the [offline examples](https://github.com/vlang-science/langchainv/tree/main/examples)
    and focused tests for the packages you use.
-2. Check the [provider catalog]({{ '/providers/' | relative_url }}) for
+2. Check the [provider catalog](providers.md) for
    streaming support, authentication, provisioning, and request limits.
-3. Review the [parity ledger]({{ '/reference/' | relative_url }}) and package
+3. Review the [parity ledger](reference.md) and package
    README for unsupported options or operational caveats.
 4. Exercise cancellation, oversized input, malformed provider output, service
    timeouts, and partial failure in an environment with production-like limits.

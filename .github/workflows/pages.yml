@@ -10,7 +10,6 @@ on:
       - '**/README.md'
       - 'v.mod'
       - 'scripts/check_provider_catalog.py'
-      - 'scripts/check_site_links.py'
       - '.github/workflows/pages.yml'
   pull_request:
     paths:
@@ -20,7 +19,6 @@ on:
       - '**/README.md'
       - 'v.mod'
       - 'scripts/check_provider_catalog.py'
-      - 'scripts/check_site_links.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,13 +33,12 @@ concurrency:
   group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# NOTE: Production publishing of https://vlang-science.github.io/langchainv/ is
-# managed by vlang-science/vlang-science.github.io. This workflow validates
-# Jekyll build, generated V API docs, provider catalog, and internal links
-# without deploying over the organization portal.
+# NOTE: https://vlang-science.github.io/langchainv/ and /langchainv/api/ are
+# built and published by vlang-science/vlang-science.github.io. This workflow
+# validates V API documentation generation and the provider catalog.
 jobs:
   validate-docs:
-    name: Validate documentation and links
+    name: Validate documentation and API reference
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -56,19 +53,10 @@ jobs:
       - name: Generate searchable API reference
         run: |
           cd langchainv
-          mkdir -p docs/api/assets
-          cp -r assets/. docs/api/assets/
-          v doc -f html -m -readme -no-timestamp -o docs/api .
-      - name: Build site
-        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
-        with:
-          source: ./langchainv/docs
-          destination: ./_site
+          v doc -f html -m -readme -no-timestamp -o _api_docs .
       - name: Check provider catalog
         run: python3 langchainv/scripts/check_provider_catalog.py
       - name: Check generated API reference
         run: |
-          test -s _site/api/index.html
-          test -s _site/api/search_index.js
-      - name: Check generated site links
-        run: python3 langchainv/scripts/check_site_links.py _site --baseurl /langchainv
+          test -s langchainv/_api_docs/index.html
+          test -s langchainv/_api_docs/search_index.js

@@ -1,9 +1,3 @@
----
-layout: default
-title: Return stored vectors
-permalink: /tutorials/returning-vectors/
----
-
 # Return stored vectors
 
 Vector stores omit embeddings from search results by default. This keeps normal

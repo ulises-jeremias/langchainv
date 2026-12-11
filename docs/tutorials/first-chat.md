@@ -1,16 +1,10 @@
----
-layout: default
-title: Make your first chat request
-permalink: /tutorials/first-chat/
----
-
 # Make your first chat request
 
 This tutorial sends one live request to OpenAI Chat Completions with the
 provider-neutral `llms.Model` interface. It uses the adapter's default model,
 `gpt-4o-mini`. The provider may charge for requests; review its current pricing
 and data-handling terms before sending prompts. For a no-key, no-network start,
-use the [offline model tutorial](../offline-model-tests/) instead.
+use the [offline model tutorial](offline-model-tests.md) instead.
 
 ## Set up the module and API key
 
@@ -75,10 +69,10 @@ including the provider's raw error body.
 ## Keep the next step safe
 
 - Test application logic without a key using the
-  [offline model tutorial](../offline-model-tests/).
+  [offline model tutorial](offline-model-tests.md).
 - Add provider-neutral lifecycle events with the
-  [model callbacks tutorial](../model-callbacks/).
-- Compare provider requirements in the [integration catalog](../../providers/)
+  [model callbacks tutorial](model-callbacks.md).
+- Compare provider requirements in the [integration catalog](../providers.md)
   before switching adapters.
 - Read the [OpenAI adapter guide](https://github.com/vlang-science/langchainv/blob/main/llms/openai/README.md)
   for supported options and known limitations.

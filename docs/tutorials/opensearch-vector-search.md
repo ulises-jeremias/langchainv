@@ -1,9 +1,3 @@
----
-layout: default
-title: OpenSearch vector search
-permalink: /tutorials/opensearch-vector-search/
----
-
 # OpenSearch vector search
 
 This guide provisions the index explicitly, then binds the LangChainV adapter

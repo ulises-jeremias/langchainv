@@ -1,9 +1,3 @@
----
-layout: default
-title: PostgreSQL pgvector search
-permalink: /tutorials/pgvector-vector-search/
----
-
 # PostgreSQL pgvector search
 
 The pgvector adapter uses a caller-owned PostgreSQL engine and embedder. It

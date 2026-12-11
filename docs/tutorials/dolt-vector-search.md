@@ -1,9 +1,3 @@
----
-layout: default
-title: Dolt vector search
-permalink: /tutorials/dolt-vector-search/
----
-
 # Dolt vector search
 
 Use the Dolt adapter when the application already has a Dolt database and a

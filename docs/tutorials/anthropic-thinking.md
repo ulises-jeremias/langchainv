@@ -1,9 +1,3 @@
----
-layout: default
-title: Configure Anthropic thinking
-permalink: /tutorials/anthropic-thinking/
----
-
 # Configure Anthropic thinking
 
 Use the Anthropic adapter's allowlisted provider options to request adaptive
@@ -77,6 +71,6 @@ v run anthropic_thinking.v
 - The adapter uses a bounded HTTP transport and does not include the provider's
   raw error body in status errors.
 
-For no-key application tests, use the [offline model tutorial](../offline-model-tests/).
+For no-key application tests, use the [offline model tutorial](offline-model-tests.md).
 See the [Anthropic adapter guide](https://github.com/vlang-science/langchainv/blob/main/llms/anthropic/README.md)
 for streaming support and other limits.

@@ -1,9 +1,3 @@
----
-layout: default
-title: Retrieval QA with Azure AI Search
-permalink: /tutorials/azure-ai-search-retrieval/
----
-
 # Retrieval QA with Azure AI Search
 
 This opt-in example connects the retrieval QA chain to a persistent Azure AI
@@ -52,5 +46,5 @@ the offline path.
    abruptly or Azure is unavailable during cleanup, remove records from the
    `langchainv-live-example` namespace manually.
 
-For an offline walkthrough, use the [retrieval QA tutorial](../retrieval-qa/)
+For an offline walkthrough, use the [retrieval QA tutorial](retrieval-qa.md)
 and the [offline example](https://github.com/vlang-science/langchainv/blob/main/examples/retrieval_qa/main.v).

@@ -1,9 +1,3 @@
----
-layout: default
-title: Persist chat history with Zep
-permalink: /tutorials/zep-chat-history/
----
-
 # Persist chat history with Zep
 
 This walkthrough connects the shared `schema.ChatMessageHistory` contract to a

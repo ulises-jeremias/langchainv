@@ -1,9 +1,3 @@
----
-layout: default
-title: Get started
-permalink: /getting-started/
----
-
 # Get started
 
 ## Requirements
@@ -38,7 +32,7 @@ and Markdown-aware chunking. Chunk boundaries prefer paragraphs, lines and words
 Unicode-aware fallback.
 
 To make a live chat request after the offline example, follow the
-[first chat tutorial](../tutorials/first-chat/). It requires an OpenAI API key
+[first chat tutorial](tutorials/first-chat.md). It requires an OpenAI API key
 and may incur provider charges.
 
 ## Create your own splitter
@@ -62,7 +56,7 @@ fn main() {
 
 ## Where to go next
 
-- [Tutorials](../tutorials/) for the learning sequence and component recipes.
-- [Component map](../components/) to select a package.
+- [Tutorials](tutorials.md) for the learning sequence and component recipes.
+- [Component map](components.md) to select a package.
 - [Text splitter reference](https://github.com/vlang-science/langchainv/blob/main/textsplitter/README.md) for limits, tokenizer injection and Markdown behavior.
 - [Safe development and CI](https://github.com/vlang-science/langchainv/blob/main/CONTRIBUTING.md) for validation rules. V commands in this workstation should use the repository's safe-command instructions; hosted CI runs V directly with bounded parallelism.

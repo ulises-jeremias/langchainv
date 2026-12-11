@@ -1,15 +1,9 @@
----
-layout: default
-title: Component map
-permalink: /components/
----
-
 # Component map
 
 Use this map to find the package guide. Package READMEs describe constructors, supported
 options, resource limits, and known gaps.
 
-Browse the [provider and backend catalog](../providers/) to find adapter guides by integration
+Browse the [provider and backend catalog](providers.md) to find adapter guides by integration
 name.
 
 | Area | Packages | Purpose |
@@ -28,4 +22,4 @@ name.
 ## Provider and backend catalog
 
 - [LLM providers](https://github.com/vlang-science/langchainv/tree/main/llms) · [Embedding providers](https://github.com/vlang-science/langchainv/tree/main/embeddings) · [Vector stores](https://github.com/vlang-science/langchainv/tree/main/vectorstores)
-- [Complete API and parity status](../reference/)
+- [Complete API and parity status](reference.md)

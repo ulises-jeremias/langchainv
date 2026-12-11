@@ -1,9 +1,3 @@
----
-layout: default
-title: Redis Stack vector search
-permalink: /tutorials/redis-vector-search/
----
-
 # Redis Stack vector search
 
 The Redis adapter stores documents as HASH records and searches them through a

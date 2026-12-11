@@ -1,20 +1,13 @@
----
-layout: default
-title: Providers and backends
-description: Find LangChainV model providers, embedding adapters, and vector store guides.
-permalink: /providers/
----
-
 # Providers and backends
 
 This catalog links to the package guide for each implemented adapter. A guide
 describes its endpoint, configuration, supported behavior, bounds, and known
 gaps. The adapter being listed does not imply full upstream parity; check the
-guide and [parity ledger](../reference/) before selecting it.
+guide and [parity ledger](reference.md) before selecting it.
 
 For the provider-neutral model contract and callbacks that wrap any model, see
 the [`llms` guide](https://github.com/vlang-science/langchainv/blob/main/llms/README.md)
-and [model callbacks tutorial](../tutorials/model-callbacks/).
+and [model callbacks tutorial](tutorials/model-callbacks.md).
 
 ## Chat and completion models
 
@@ -86,6 +79,6 @@ for model configuration and request limits.
 4. Use injected transports and deterministic fixtures for application tests.
    The repository's CI does not call billable providers or remote databases.
 
-The [component map](../components/) covers framework packages. The
-[tutorial track](../tutorials/) starts with offline examples before introducing
+The [component map](components.md) covers framework packages. The
+[tutorial track](tutorials.md) starts with offline examples before introducing
 provider configuration.
