@@ -1,7 +1,8 @@
 # `langchainv.llms.llamav`
 
 Capability-gated native local inference adapter compatible with
-[`james-yusuke/llama.v`](https://github.com/james-yusuke/llama.v) and local
+[`vlang-science/llama.v`](https://github.com/vlang-science/llama.v) (created
+by [@james-yusuke](https://github.com/james-yusuke)) and local
 GGUF HTTP endpoints, with zero mandatory VTL dependency in `langchainv/v.mod`.
 
 ## Modes & Capability Gates
