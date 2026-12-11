@@ -1,18 +1,23 @@
+## Linked Issue
+<!--
+Required by Danger.js: a closing/reference keyword followed by the issue, on its own line.
+Accepted: Closes|Fixes|Resolves|Refs|Part of + #123, owner/repo#123, or a full issue URL.
+A bare #123 or a PR number in the title does not count. Text in HTML comments is ignored.
+-->
+Closes #
+
 ## What changed
 
 <!-- One or two sentences. Name the behavior, not the files. -->
 
 ## Why
 
-<!-- The gap, bug, or upstream parity item this closes. Link the parity
-ledger row or issue when one applies. -->
+<!-- The gap, bug, or AI engineering item this closes. -->
 
-## Tests
-
-<!-- Commands run and their result. State whether tests ran locally with the
-bounded V workflow or only in hosted CI, and why. -->
-
-## Docs
-
-<!-- README, package docs, or parity ledger updates included in this PR, or
-why none are needed. -->
+## Verification Checklist
+- [ ] `v fmt -verify` passes on changed `.v` files
+- [ ] `python3 scripts/audit_public_docs.py --summary` reports `missing_public_docs=0`
+- [ ] `python3 scripts/check_ci_coverage.py` and `python3 scripts/check_provider_catalog.py` pass
+- [ ] Scoped / sequential package tests (`./bin/test`) pass locally with offline fixtures
+- [ ] `v check-md -hide-warnings` passes on modified Markdown files
+- [ ] `node --test .github/danger/dangerfile.test.mjs` passes

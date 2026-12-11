@@ -72,14 +72,43 @@ fn test_sanitize_tool_call_blocks_shell_injection() {
 	assert false, 'expected shell metacharacters to fail'
 }
 
+fn test_sanitize_tool_call_blocks_nested_array_and_mixed_case_traversal() {
+	policy := ToolCallPolicy{
+		allowed_tools:         ['read_doc']
+		allowed_path_prefixes: ['/workspace/docs']
+		require_json_object:   true
+	}
+	for bad_args in [
+		'{"options":{"path":"../../etc/passwd"}}',
+		'{"paths":["/workspace/docs/ok.md","../../etc/passwd"]}',
+		'{"Path":"../../etc/passwd"}',
+		'{"nested":{"FILE_PATH":"/etc/shadow"}}',
+	] {
+		mut failed := false
+		sanitize_tool_call('read_doc', bad_args, policy) or {
+			failed = true
+		}
+		assert failed, 'expected traversal/policy bypass to be blocked for ${bad_args}'
+	}
+
+	ok := sanitize_tool_call('read_doc', '{"options":{"Path":"/workspace/docs/a.md"},"paths":["/workspace/docs/b.md"]}',
+		policy) or { panic(err) }
+	assert ok.tool_name == 'read_doc'
+}
+
 fn test_redact_secrets_masks_tokens_and_pem_blocks() {
-	raw := 'Authorization: Bearer my-secret-jwt-token, openai=sk-test1234567890, gh=ghp_abcdef1234567890 -----BEGIN RSA PRIVATE KEY-----ABC-----END RSA PRIVATE KEY-----'
+	raw := 'Authorization: Bearer my-secret-jwt-token, openai=sk-test1234567890, gh=ghp_abcdef1234567890 -----BEGIN RSA PRIVATE KEY-----\nABC\n-----END RSA PRIVATE KEY----- mid -----BEGIN PRIVATE KEY-----\nXYZSECRET\n-----END PRIVATE KEY-----'
 	res := redact_secrets(raw)
-	assert res.redacted_count >= 4
+	assert res.redacted_count >= 5
 	assert !res.text.contains('my-secret-jwt-token')
 	assert !res.text.contains('sk-test1234567890')
 	assert !res.text.contains('ghp_abcdef1234567890')
 	assert !res.text.contains('BEGIN RSA PRIVATE KEY')
+	assert !res.text.contains('ABC')
+	assert !res.text.contains('END RSA PRIVATE KEY')
+	assert !res.text.contains('XYZSECRET')
+	assert !res.text.contains('END PRIVATE KEY')
 	assert res.text.contains('[REDACTED]')
 	assert res.text.contains('[REDACTED_PRIVATE_KEY]')
+	assert res.text.contains('mid')
 }

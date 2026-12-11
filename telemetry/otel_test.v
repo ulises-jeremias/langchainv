@@ -20,7 +20,7 @@ fn test_otel_tracer_redacts_secrets_and_exports_otlp_json() {
 		kind:           .client
 	) or { panic(err) }
 	tracer.add_event(child.span_id, 'http.header', {
-		'note': 'key sk-secret1234567890'
+		'note': 'key sk-secret1234567890 -----BEGIN PRIVATE KEY-----\nSECRETKEYDATA\n-----END PRIVATE KEY-----'
 	}) or { panic(err) }
 	tracer.end_span(child.span_id, .ok, '') or { panic(err) }
 	tracer.end_span(root.span_id, .ok, 'done with sk-secret1234567890') or { panic(err) }
@@ -29,7 +29,10 @@ fn test_otel_tracer_redacts_secrets_and_exports_otlp_json() {
 	assert !exported.contains('super-secret-key')
 	assert !exported.contains('jwt-token-123456')
 	assert !exported.contains('sk-secret1234567890')
+	assert !exported.contains('SECRETKEYDATA')
+	assert !exported.contains('END PRIVATE KEY')
 	assert exported.contains('[REDACTED]')
+	assert exported.contains('[REDACTED_PRIVATE_KEY]')
 
 	decoded := (json2.decode[json2.Any](exported, json2.DecoderOptions{}) or { panic(err) }).as_map()
 	rs := decoded['resourceSpans']!.as_array()

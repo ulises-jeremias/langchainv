@@ -1,6 +1,13 @@
 <div align="center">
-
-# LangChainV
+  <p>
+    <img
+      width="188"
+      height="188"
+      src="assets/langchainv-logo.svg"
+      alt="LangChainV logo"
+    >
+  </p>
+  <h1>LangChainV</h1>
 
 **Build composable LLM applications in [V](https://vlang.io).** Chains, agents,
 retrievers, tools, memory, and vector search behind small, provider-neutral

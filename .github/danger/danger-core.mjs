@@ -4,6 +4,7 @@ export const LANGCHAINV_DANGER_CONFIG = {
 		'.github',
 		'a2a',
 		'agents',
+		'assets',
 		'benchmarks',
 		'bin',
 		'callbacks',

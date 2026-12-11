@@ -18,13 +18,65 @@ env:
   V_COMPILER_REF: 60dc7622e6bc12996707172281b0e2dc8ee8445a
 
 jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run_code: ${{ steps.filter.outputs.run_code }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Classify changed paths
+        id: filter
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run_code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "run_code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mapfile -t changed_files < <(git diff --name-only "$base" HEAD)
+          if [ "${#changed_files[@]}" -eq 0 ]; then
+            echo "run_code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          run_code=false
+          for file in "${changed_files[@]}"; do
+            case "$file" in
+              .github/workflows/ci.yml|bin/test|v.mod)
+                run_code=true
+                break
+                ;;
+              *.md|*.yml|*.yaml)
+                ;;
+              *)
+                run_code=true
+                break
+                ;;
+            esac
+          done
+          echo "run_code=${run_code}" >> "$GITHUB_OUTPUT"
+
   v-static:
     name: V format and Markdown
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout LangChainV
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: langchainv
           persist-credentials: false
@@ -47,17 +99,18 @@ jobs:
 
       - name: Verify V formatting
         run: |
-          cd "$HOME/.vmodules/langchainv"
-          v fmt -verify .
+          cd "$HOME/.vmodules"
+          v -no-parallel fmt -verify ./langchainv
 
       - name: Compile Markdown examples
         run: |
-          cd "$HOME/.vmodules/langchainv"
-          v check-md -hide-warnings -skip-line-length-check .
+          cd "$HOME/.vmodules"
+          v -no-parallel check-md -hide-warnings -skip-line-length-check ./langchainv
 
   v-checks:
-    name: CI Gate - ${{ matrix.group }}
-    needs: v-static
+    name: CI Matrix - ${{ matrix.group }}
+    needs: [changes, v-static]
+    if: ${{ needs.changes.outputs.run_code == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -79,7 +132,7 @@ jobs:
             packages: ''
     steps:
       - name: Checkout LangChainV
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: langchainv
           persist-credentials: false
@@ -124,10 +177,63 @@ jobs:
             echo "::endgroup::"
           done
 
+  v-prod-smoke:
+    name: Production (-prod) AI Slice & Benchmark Smoke
+    needs: [changes, v-static]
+    if: ${{ needs.changes.outputs.run_code == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout LangChainV
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: langchainv
+          persist-credentials: false
+
+      - name: Setup pinned V compiler
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62 # v1.8
+        with:
+          version: ${{ env.V_COMPILER_REF }}
+
+      - name: Install under the V module path
+        run: |
+          mkdir -p "$HOME/.vmodules"
+          mv langchainv "$HOME/.vmodules/langchainv"
+
+      - name: Run -prod tests on AI engineering vertical slice and benchmark smoke
+        run: |
+          cd "$HOME/.vmodules"
+          for pkg in security structured retrievers mcp/bridge a2a telemetry evals agents llms/llamav; do
+            echo "::group::v -prod test ./langchainv/$pkg"
+            v -no-parallel -cc gcc -prod -cflags -fno-lto test "./langchainv/$pkg"
+            echo "::endgroup::"
+          done
+          v -no-parallel -cc gcc -prod -cflags -fno-lto -o /tmp/lc_ai_bench ./langchainv/benchmarks/ai_slice_bench.v
+          /tmp/lc_ai_bench
+          rm -f /tmp/lc_ai_bench
+
   ci-gate:
     name: CI Gate
-    needs: [v-static, v-checks]
+    if: always()
+    needs: [changes, v-static, v-checks, v-prod-smoke]
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - name: All CI Gate checks passed
-        run: echo "CI Gate green"
+      - name: Evaluate CI gate
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          STATIC_RESULT: ${{ needs.v-static.result }}
+          CHECKS_RESULT: ${{ needs.v-checks.result }}
+          PROD_RESULT: ${{ needs.v-prod-smoke.result }}
+          RUN_CODE: ${{ needs.changes.outputs.run_code }}
+        run: |
+          set -euo pipefail
+          if [ "$CHANGES_RESULT" != "success" ] || [ "$STATIC_RESULT" != "success" ]; then
+            echo "Required static/changes job did not succeed: changes=$CHANGES_RESULT static=$STATIC_RESULT"
+            exit 1
+          fi
+          if [ "$RUN_CODE" = "true" ] && { [ "$CHECKS_RESULT" != "success" ] || [ "$PROD_RESULT" != "success" ]; }; then
+            echo "Required code CI jobs did not succeed: checks=$CHECKS_RESULT prod=$PROD_RESULT"
+            exit 1
+          fi
+          echo "CI Gate passed."

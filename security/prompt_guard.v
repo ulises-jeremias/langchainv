@@ -220,8 +220,8 @@ pub struct ToolCallPolicy {
 pub:
 	allowed_tools          []string
 	allowed_path_prefixes  []string
-	path_argument_keys     []string = ['path', 'file', 'filepath', 'file_path', 'dir', 'directory',
-		'target']
+	path_argument_keys     []string = ['path', 'paths', 'file', 'files', 'filepath', 'file_path',
+		'dir', 'dirs', 'directory', 'directories', 'target']
 	max_arg_bytes          int  = default_max_arg_bytes
 	forbid_shell_metachars bool = true
 	require_json_object    bool
@@ -266,17 +266,26 @@ pub fn sanitize_tool_call(tool_name string, raw_args string, policy ToolCallPoli
 			arguments: raw_args
 		}
 	}
+	mut lower_path_keys := []string{cap: policy.path_argument_keys.len}
+	for pk in policy.path_argument_keys {
+		lower_path_keys << pk.to_lower()
+	}
 	match decoded {
 		map[string]json2.Any {
-			for key, val in decoded {
-				if key in policy.path_argument_keys {
-					if val is string {
-						check_path_safety(val, policy.allowed_path_prefixes)!
-					} else {
-						return error('path argument `${key}` must be a string')
-					}
-				}
+			sanitize_json_value(decoded, '', false, lower_path_keys, policy, 0)!
+		}
+		[]json2.Any {
+			if policy.require_json_object {
+				return error('tool arguments must decode to a JSON object')
 			}
+			sanitize_json_value(decoded, '', policy.allowed_path_prefixes.len > 0, lower_path_keys,
+				policy, 0)!
+		}
+		string {
+			if policy.require_json_object {
+				return error('tool arguments must decode to a JSON object')
+			}
+			check_path_safety(decoded, policy.allowed_path_prefixes)!
 		}
 		else {
 			if policy.require_json_object {
@@ -287,6 +296,51 @@ pub fn sanitize_tool_call(tool_name string, raw_args string, policy ToolCallPoli
 	return SanitizedToolCall{
 		tool_name: trimmed_name
 		arguments: raw_args
+	}
+}
+
+fn sanitize_json_value(val json2.Any, parent_key string, is_path_key bool, lower_path_keys []string, policy ToolCallPolicy, depth int) ! {
+	if depth > 64 {
+		return error('tool arguments JSON nesting exceeds 64 levels')
+	}
+	match val {
+		map[string]json2.Any {
+			for key, child in val {
+				child_is_path := key.to_lower() in lower_path_keys
+				sanitize_json_value(child, key, child_is_path, lower_path_keys, policy,
+					depth + 1)!
+			}
+		}
+		[]json2.Any {
+			for item in val {
+				match item {
+					string {
+						if is_path_key || policy.allowed_path_prefixes.len > 0 {
+							check_path_safety(item, policy.allowed_path_prefixes)!
+						}
+					}
+					map[string]json2.Any, []json2.Any {
+						sanitize_json_value(item, parent_key, is_path_key, lower_path_keys,
+							policy, depth + 1)!
+					}
+					else {
+						if is_path_key {
+							return error('path argument `${parent_key}` must contain string values')
+						}
+					}
+				}
+			}
+		}
+		string {
+			if is_path_key {
+				check_path_safety(val, policy.allowed_path_prefixes)!
+			}
+		}
+		else {
+			if is_path_key {
+				return error('path argument `${parent_key}` must be a string')
+			}
+		}
 	}
 }
 
@@ -357,10 +411,9 @@ pub fn redact_secrets(text string) RedactionResult {
 	next_bearer, bearer_hits := mask_bearer_tokens(current)
 	current = next_bearer
 	count += bearer_hits
-	if current.contains('-----BEGIN ') && current.contains('PRIVATE KEY-----') {
-		current = mask_pem_blocks(current)
-		count++
-	}
+	next_pem, pem_hits := mask_pem_blocks(current)
+	current = next_pem
+	count += pem_hits
 	return RedactionResult{
 		text:           current
 		redacted_count: count
@@ -423,9 +476,33 @@ fn mask_bearer_tokens(text string) (string, int) {
 	return out.bytestr(), hits
 }
 
-fn mask_pem_blocks(text string) string {
-	begin_idx := text.index('-----BEGIN ') or { return text }
-	end_marker := 'PRIVATE KEY-----'
-	end_idx := text.index_after(end_marker, begin_idx) or { return text }
-	return text[..begin_idx] + '[REDACTED_PRIVATE_KEY]' + text[end_idx + end_marker.len..]
+fn mask_pem_blocks(text string) (string, int) {
+	mut current := text
+	mut hits := 0
+	mut search_from := 0
+	for search_from < current.len {
+		begin_idx := current.index_after('-----BEGIN ', search_from) or { break }
+		header_end := current.index_after('-----', begin_idx + 11) or { break }
+		header := current[begin_idx..header_end + 5]
+		if !header.to_upper().contains('PRIVATE KEY') {
+			search_from = header_end + 5
+			continue
+		}
+		body_start := header_end + 5
+		if end_start := current.index_after('-----END ', body_start) {
+			if footer_end := current.index_after('-----', end_start + 9) {
+				replacement := '[REDACTED_PRIVATE_KEY]'
+				current = current[..begin_idx] + replacement + current[footer_end + 5..]
+				hits++
+				search_from = begin_idx + replacement.len
+				continue
+			}
+		}
+		// Truncated PEM private key without closing footer: redact through EOF so no key material leaks.
+		replacement := '[REDACTED_PRIVATE_KEY]'
+		current = current[..begin_idx] + replacement
+		hits++
+		break
+	}
+	return current, hits
 }
